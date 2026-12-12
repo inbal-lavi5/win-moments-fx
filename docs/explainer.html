@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איך בנוי Win Moments FX</title>
-<meta name="claude:search" content="A dark visual explainer, in Hebrew, of how a browser slot-machine effects demo is built. Diagrams show the screen layers and which library draws each, the tech stack as cards, how a vector symbol is painted layer by layer, how sounds are synthesised from oscillators, filters and reverb, and a timeline of a mega win moment.">
+<meta name="claude:search" content="A dark visual explainer and learning guide, in Hebrew, of how a browser slot-machine effects demo is built, with real code lessons and a playable sound lab. Diagrams show the screen layers and which library draws each, the tech stack as cards, how a vector symbol is painted layer by layer, how sounds are synthesised from oscillators, filters and reverb, and a timeline of a mega win moment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,27 @@ figcaption{color:var(--mute);font-size:14px;margin-top:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .note{border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px;padding:12px 16px;margin-top:18px;max-width:80ch}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}
+.lhead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.lhead h3{font-size:22px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.fname{direction:ltr;text-align:left;font:13px ui-monospace,Consolas,monospace;color:var(--teal);margin-bottom:6px}
+pre.code{margin:0;background:#0d0b1e;border:1px solid var(--line);border-radius:12px;padding:12px 0;direction:ltr;text-align:left;font:13.5px/1.6 ui-monospace,Consolas,monospace;color:#e6e0ff;overflow-x:auto;counter-reset:ln}
+pre.code span{display:block;padding:0 14px 0 0;white-space:pre}
+pre.code span::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;padding-right:12px;text-align:right;color:#5a5294}
+.lines{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.lines li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
+.ln{direction:ltr;background:#15122e;border:1px solid var(--line);color:var(--gold);border-radius:7px;padding:0 7px;font:600 13px ui-monospace,Consolas,monospace;white-space:nowrap;margin-top:2px}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.why3 p{font-size:15.5px;margin:4px 0 0}.why3 code{display:inline-block;margin-top:6px;background:#15122e;border-radius:7px;padding:3px 9px;color:var(--teal)}
+@media(max-width:900px){.why3{grid-template-columns:minmax(0,1fr)}}
+.labcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.labhead{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.labhead p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+button.play{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #fff0b0;background:var(--gold);color:#2a1400;font:600 16px Fredoka,Rubik,sans-serif;cursor:pointer}
+button.play:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.play.on{transform:scale(.95);filter:brightness(1.2)}
 footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.spinray{animation:r 14s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes r{to{transform:rotate(360deg)}}}
 </style>
@@ -138,7 +159,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 </header>
 
 <nav aria-label="ניווט"><div class="wrap">
-  <a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
+  <a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#learn">שיעורים עם קוד</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#lab">מעבדת סאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
 </div></nav>
 
 <section id="stack"><div class="wrap">
@@ -184,6 +205,12 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
       <figcaption>בכל פריים ספריית האנימציה מזיזה ערכים (גודל, מיקום, שקיפות), ומנוע הציור מצייר את התמונה מחדש.</figcaption>
     </figure>
   </div>
+</div></section>
+
+<section id="learn"><div class="wrap">
+  <h2>שיעורים: כל כלי, עם הקוד האמיתי מהפרויקט</h2>
+  <p class="lead">כל שיעור מראה קטע קוד אמיתי מהפרויקט, מסביר אותו שורה אחרי שורה, אומר למה בחרנו דווקא בדרך הזו ולמה היא יעילה, ונותן תרגיל קטן לנסות לבד.</p>
+  <div id="lessons"></div>
 </div></section>
 
 <section id="symbols"><div class="wrap">
@@ -248,6 +275,29 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
+<section id="lab"><div class="wrap">
+  <h2>מעבדת סאונד: איך הדפדפן מייצר צליל</h2>
+  <p class="lead">"לדפדפן יש סינתסייזר מובנה" אומר דבר מאוד מוחשי: כל דפדפן מודרני כולל יכולת שמע שנקראת בשם שמופיע מתחת. היא חלק מהדפדפן עצמו, כמו היכולת להציג וידאו, ולכן לא מתקינים כלום. הקוד יוצר "קופסאות" (מחולל צליל, מסנן, עוצמה), מחבר ביניהן בכבלים, והקופסה האחרונה מחוברת לרמקולים.</p>
+  <p class="en" style="color:var(--gold);font-size:18px;margin-bottom:6px">Web Audio API</p>
+  <div class="two" style="margin-bottom:22px">
+    <div class="card"><h3>שלושה דברים לזכור</h3>
+      <p>1. הכול מתחיל מאובייקט אחד: הקשר השמע. הוא השעון והלוח שעליו מחברים את הקופסאות.</p>
+      <p>2. כל קופסה היא צומת. מחברים צומת לצומת בפקודת חיבור, כמו כבל בין דוושות גיטרה.</p>
+      <p>3. כל שינוי מתוזמן מראש לפי השעון של הקשר. ככה מנגנים פאנפרה שלמה בשורה אחת, בדיוק של אלפית שנייה.</p>
+    </div>
+    <div class="card"><h3>למה ככה ולא קבצי שמע?</h3>
+      <p><b>משקל:</b> כל הסאונד של המשחק הוא כמה קילובייטים של קוד, במקום מגה־בייטים של קבצים. זה חשוב בטלפון.</p>
+      <p><b>גמישות:</b> אותו קוד מנגן כל נושא בסולם וכלים אחרים. נושא חדש לא צריך הקלטה חדשה.</p>
+      <p><b>חיות:</b> כל מטבע מקבל גובה אקראי, אז גשם מטבעות אף פעם לא נשמע כמו לופ.</p>
+      <p><b>החיסרון בכנות:</b> צליל מסונתז נשמע פחות "אמיתי" מהקלטה. באולפן אמיתי משלבים: מקליטים את הרגעים הגדולים, ומסנתזים את הקטנים והמשתנים. אפשר להחליף צליל בקובץ בכל רגע.</p>
+    </div>
+  </div>
+  <p style="margin-bottom:14px">לחצי על כל כפתור כדי לשמוע. הקוד שמוצג ליד כל כפתור הוא בדיוק הקוד שרץ כשלוחצים, והוא בנוי מאותם צעדים כמו בקובץ הסאונד של המשחק:</p>
+  <code>src/audio/Sfx.ts</code>
+  <div id="labcards" style="margin-top:18px"></div>
+  <div class="note"><p><b>איך זה מתחבר למשחק:</b> בקובץ הסאונד יש פונקציה כללית אחת שבונה "קול" (מחולל, מסנן, מעטפת, הד), ועליה בנויים כלי הנגינה. כל נושא בוחר ערכה: מצרים מנגנת עוד, חליל ודרבוקה; חלל מנגן לייזרים וסינתיסייזרים; ממתקים מנגנים מרימבה ופיצוצי בועות. הבחירה כתובה בהגדרות הנושא, בשדה שנקרא:</p><code>sound.kit</code></div>
+</div></section>
+
 <section id="moment"><div class="wrap">
   <h2>רגע של מגה, שנייה אחרי שנייה</h2>
   <p class="lead">מה קורה במסך ובאוזניים כשלוחצים על כפתור המגה. כל פס הוא אפקט אחד, וכל אפקט ניתן לכוונון בחלונית.</p>
@@ -302,6 +352,9 @@ const rec=[
  {n:'מקהלה',c:C.violet,t:'מחוללי מסור דרך שני מסננים צרים בתדרים של התנועה "אה" בקול אנושי.'},
  {n:'מצלה',c:C.mute,t:'רעש לבן שמסננים ממנו רק את הגבוהים. בהפוך, כשהוא גדל ונקטע, זה "שאיבה" לפני המכה.'},
  {n:'מטבעות',c:C.gold,t:'כמו פעמון, רק קצר מאוד ובגובה אקראי כל פעם, כדי שגשם מטבעות לא יישמע מכני.'},
+ {n:'ערכת מצרים',c:C.gold,t:'עוד (מסור שהמסנן שלו נסגר מהר), חליל ניי עם רטט, דרבוקה, ומצלתיים קטנות במקום מטבעות.'},
+ {n:'ערכת חלל',c:C.teal,t:'לייזרים, סינתיסייזר עם מסנן מהדהד, בס עמוק, תרמין עולה במתח, וצפצופים דיגיטליים במקום מטבעות.'},
+ {n:'ערכת ממתקים',c:C.pink,t:'מרימבה, פיצוצי בועות, משרוקית החלקה במתח, פעמונים ומקהלת "אוו".'},
 ];
 document.getElementById('recipes').innerHTML=rec.map(r=>`<div class="card" style="border-top:4px solid ${r.c}"><h3>${esc(r.n)}</h3><p>${esc(r.t)}</p></div>`).join('');
 
@@ -329,6 +382,253 @@ document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><span class=
 document.getElementById('ticks').innerHTML=Array.from({length:T+1},(_,i)=>`<span>${i}</span>`).join('');
 const marks=[[0.1,'לחיצה'],[3.2,'נחיתה'],[5.0,'BIG WIN'],[7.7,'MEGA'],[10.6,'סכום סופי']];
 document.getElementById('marks').innerHTML=marks.map(([t,s])=>`<span class="mark" style="left:${Math.min(94,Math.max(5,t/T*100))}%">${esc(s)}</span>`).join('');
+
+// ---------- lessons ----------
+const lessons=[
+ {tool:'TypeScript',c:C.violet,title:'הגדרת נושא: חוזה שהמחשב בודק',
+  file:'src/audio/Sfx.ts + src/config/themes.ts',
+  code:`export interface ThemeSound {
+  root: number;            // root note in Hz
+  wave: OscillatorType;    // 'sine' | 'triangle' | ...
+  sparkle: number;         // 0..1
+  scale?: number[];        // 7 steps of the mode
+  prog?: number[];         // chord progression
+  kit?: Kit;               // which instruments
+}
+
+// in themes.ts, the Egypt theme fills it in:
+sound: { root: 220, wave: 'triangle', sparkle: 0.7,
+  scale: MODES.phrygianDominant, prog: [0, 1, 6, 0], kit: 'egypt' }`,
+  lines:[['1–8','ממשק הוא "חוזה": רשימת השדות שכל נושא חייב או רשאי לתת, וסוג כל שדה. סימן השאלה אומר שהשדה רשות.'],['3','הסוג כאן הוא רשימה סגורה של צורות גל. אם נכתוב שם מילה אחרת, העורך יסמן שגיאה עוד לפני שהמשחק רץ.'],['11–12','הנושא המצרי ממלא את החוזה. אם נשכח שדה חובה או נכתוב מספר במקום מילה, הבנייה תיכשל ותגיד בדיוק איפה.']],
+  why:'בפרויקט שבו נושאים ואפקטים הם הגדרות, רוב הבאגים הם הגדרה שגויה. השפה תופסת אותם מיד, במקום שנגלה אותם באמצע זכייה.',
+  eff:'הבדיקה קורית בזמן כתיבה ובנייה בלבד. בדפדפן רץ קוד רגיל לגמרי, בלי שום תוספת משקל או איטיות.',
+  try:'בקובץ הנושאים, שני את צליל הבסיס של מצרים מ־220 ל־110. כל הסאונד של מצרים ירד באוקטבה.|src/config/themes.ts'},
+ {tool:'PixiJS',c:C.pink,title:'סמל וקטורי: מציירים פעם אחת, מציגים אלף פעם',
+  file:'src/view/symbols.ts + src/view/textures.ts',
+  code:`// symbols.ts: one facet of a gem, shaded by the light
+const L = { x: -0.55, y: -0.83 };          // light from top-left
+const d = (mx / len) * L.x + (my / len) * L.y;
+const c = d > 0 ? lighten(color, d * 0.45)  // faces the light
+                : shade(color, -d * 0.55);  // faces away
+g.poly([...facetPoints]).fill(c);
+
+// textures.ts: draw each symbol ONCE into a texture
+out[id] = img ? await Assets.load(img)       // real art if given
+              : placeholderTexture(renderer, theme, id);`,
+  lines:[['2','כיוון האור: למעלה משמאל. אותו כיוון לכל הסמלים, וזה מה שמחבר אותם לסגנון אחד.'],['3','מכפלה פשוטה בודקת כמה כל פאה של היהלום "מסתכלת" לכיוון האור. התוצאה בין מינוס אחד לאחד.'],['4–5','פאה שפונה לאור מקבלת גוון בהיר יותר, ופאה שפונה הפוך מקבלת גוון כהה. ככה נוצרת תחושת נפח בלי לצייר צל ביד.'],['6','מציירים את הפאה כמצולע וממלאים בצבע שחושב.'],['9–10','כל סמל מצויר פעם אחת לתמונה בזיכרון של כרטיס המסך. אם יש לסמל תמונה אמיתית, טוענים אותה במקום.']],
+  why:'ציור בקוד נותן סגנון אחיד לכל עשרים ומשהו הסמלים, ואפשר לשנות צבע או תאורה לכולם בשורה אחת. בדיוק מה שצינור נכסים אוטומטי צריך.',
+  eff:'ציור וקטורי מורכב הוא יקר, אז עושים אותו רק פעם אחת בטעינה. בזמן הסיבוב כרטיס המסך רק מעתיק תמונות מוכנות, וזה מהיר מאוד גם בטלפון.',
+  try:'בשורה 2, הפכי את המספר הראשון לחיובי. האור יעבור לצד ימין בכל היהלומים.|src/view/symbols.ts'},
+ {tool:'GSAP',c:C.gold,title:'נחיתת הכותרת: תזמון כמו בתוכנת אנימציה',
+  file:'src/fx/Effects.ts',
+  code:`const land = gsap.timeline();
+land.fromTo(t.view.scale, { x: 2.6, y: 2.6 },
+            { x: 1, y: 1, duration: 0.32, ease: 'power3.in' }, 0)
+    .fromTo(t.view, { alpha: 0 }, { alpha: 1, duration: 0.2 }, 0)
+    .call(() => { sfx.bigWinSlam(); this.flash(); this.shake(); }, [], 0.32)
+    .to(t.view.scale, { x: 1.12, y: 0.86, duration: 0.08 }, 0.32)   // squash
+    .to(t.view.scale, { x: 1, y: 1, duration: 0.5,
+                        ease: 'elastic.out(1, 0.45)' }, 0.4);       // settle`,
+  lines:[['1','ציר זמן הוא כמו שכבה בתוכנת אנימציה: כל מה שמוסיפים לו מתוזמן ביחס לתחילתו.'],['2–3','הכותרת מתחילה בגודל פי 2.6 וצונחת לגודל רגיל ב־0.32 שניות, עם האטה שמאיצה לקראת הסוף, כמו חפץ שנופל.'],['5','ברגע הפגיעה, בדיוק בשנייה 0.32: סאונד, הבזק ורעידה. הכול מסונכרן לאותה נקודה.'],['6','מעיכה: רחב ונמוך לשבריר שנייה. עיקרון המעיכה והמתיחה מאנימציה קלאסית.'],['7–8','קפיץ שמתייצב. העקומה האלסטית עושה את ה"בוינג" בלי לכתוב אותו פריים אחרי פריים.']],
+  why:'אפקטים של זכייה הם בעיקר תזמון. הספרייה הזו מדברת בשפה של אנימטורים: עקומות האטה, צירי זמן, היסטים. ככה אפשר לחשוב כמו אנימטורית ולא כמו מתכנתת.',
+  eff:'ספרייה אחת מנהלת את כל האנימציות בלולאה אחת לכל פריים. בגלל זה מחוון ההילוך האיטי משנה שורה אחת והכול מאט יחד, כולל החלקיקים.',
+  try:'בחלונית, בתיקייה הכללית, הורידי את מחוון המהירות ל־0.2 ולחצי על כפתור המגה. תראי כל שלב של הנחיתה בנפרד.'},
+ {tool:'PixiJS',c:C.teal,title:'חלקיקים: מאגר במקום יצירה חדשה',
+  file:'src/fx/Particles.ts',
+  code:`const room = MAX_PARTICLES - this.live.length;   // cap: 300
+const n = Math.min(o.count, room);
+for (let i = 0; i < n; i++) {
+  const sprite = this.pool.pop() ?? new Sprite(); // reuse first
+  ...
+}
+// every frame:
+p.vy += p.gravity * dt;          // gravity pulls down
+p.vx *= 1 - p.drag * dt;         // air slows it
+p.sprite.x += p.vx * dt;
+if (p.life <= 0) this.pool.push(p.sprite);       // back to the pool`,
+  lines:[['1–2','תקרה של 300 חלקיקים בבת אחת. אם כבר יש הרבה על המסך, פרץ חדש מקבל רק מה שנשאר.'],['4','קודם לוקחים חלקיק ישן מהמאגר. רק אם המאגר ריק יוצרים חדש.'],['8–10','פיזיקה פשוטה בכל פריים: כוח המשיכה מוסיף מהירות כלפי מטה, התנגדות האוויר מאטה, והמיקום זז לפי המהירות.'],['11','חלקיק שסיים את חייו לא נמחק אלא חוזר למאגר, מוכן לפרץ הבא.']],
+  why:'מטבעות וניצוצות הם לב התחושה של זכייה גדולה, והם עפים במאות.',
+  eff:'יצירה ומחיקה של מאות אובייקטים בשנייה גורמת לדפדפן לעצור לרגע ולנקות זיכרון, וזה נראה כמו גמגום. מאגר מונע את זה לגמרי, והתקרה שומרת על טלפונים חלשים.',
+  try:'בחלונית, בתיקיית הזכייה הגדולה, הורידי את מחוון כוח המשיכה ל־0 ולחצי מגה. המטבעות ירחפו כמו בחלל.'},
+ {tool:'lil-gui',c:C.violet,title:'מחוון: שורה אחת שמחוברת ישר לאפקט',
+  file:'src/ui/gui.ts + src/fx/presets.ts',
+  code:`// presets.ts: every tunable number lives in one object
+export const DEFAULT_FX = { shakeIntensity: 10, shakeDuration: 0.5, ... };
+
+// gui.ts: one line = one slider bound to that number
+big.add(fx, 'shakeIntensity', 0, 30, 1).name('Shake strength');
+
+// Effects.ts reads the same object when the effect runs
+shake(intensity = this.fx.shakeIntensity) { ... }`,
+  lines:[['2','כל המספרים שאפשר לכוונן יושבים באובייקט אחד. זו "ספריית ההגדרות" של האפקטים.'],['5','מחוון מקבל אובייקט, שם שדה, מינימום, מקסימום וצעד. מזיזים אותו, והוא משנה את המספר באובייקט עצמו.'],['8','האפקט קורא את המספר ברגע שהוא רץ, ולכן השינוי מורגש מיד בלי שום חיבור נוסף.']],
+  why:'המטרה: ספריית אפקטים עם הגדרות מוכנות שמערכת בינה מלאכותית יכולה להשתמש בהן. אובייקט אחד של מספרים הוא בדיוק הממשק הזה: אדם מזיז מחוון, ומכונה יכולה לכתוב את אותם מספרים.',
+  eff:'אין כאן שכפול מידע: המחוון, האפקט והנושא קוראים מאותו מקום. נושא שרוצה רעידה חזקה יותר פשוט דורס מספר אחד.',
+  try:'בהגדרות נושא הממתקים, קבעי עוצמת רעידה 25, ותראי שרק בממתקים המסך רועד חזק.|fx: { shakeIntensity: 25 }'},
+ {tool:'Vitest',c:C.teal,title:'בדיקה: מכונה שבודקת שהחשבון נכון',
+  file:'tests/math.test.ts',
+  code:`it('lets a wild substitute', () => {
+  const g = demoGrid('lose');
+  g[0][1] = 'H3'; g[1][1] = 'WILD'; g[2][1] = 'H3'; g[3][1] = 'H3';
+  expect(evaluateLine(g, 0)!.count).toBe(4);
+});`,
+  lines:[['1','שם הבדיקה במילים: הג׳וקר מחליף סמל.'],['2–3','בונים לוח שלא מנצח, ומניחים בשורה האמצעית שלושה סמלים זהים וג׳וקר אחד.'],['4','מצפים שהחשבון יספור ארבעה סמלים ברצף. אם מישהו ישבור את חוקי הג׳וקר, הבדיקה תיכשל ותגיד איפה.']],
+  why:'כשמשנים אפקטים כל הזמן, קל לשבור בטעות את הלוגיקה שמתחת. 12 בדיקות רצות בפחות משנייה אחרי כל שינוי.',
+  eff:'בודקים רק את החשבון, שהוא קוד "טהור" בלי מסך. בדיקות כאלה מהירות ויציבות, ואת המראה בודקים בעיניים ובצילומי מסך.',
+  try:'במסוף, בתוך תיקיית הפרויקט, הריצי את פקודת הבדיקות:|npm test'},
+];
+document.getElementById('lessons').innerHTML=lessons.map((l,i)=>`<article class="lesson">
+  <div class="lhead"><span class="dot" style="background:${l.c}">${i+1}</span><div><h3>${esc(l.title)}</h3><div class="en" style="color:${l.c};font-size:15px">${esc(l.tool)}</div></div></div>
+  <div class="lgrid">
+    <div><div class="fname">${esc(l.file)}</div><pre class="code">${esc(l.code).split('\n').map(x=>`<span>${x||' '}</span>`).join('')}</pre></div>
+    <div>
+      <div class="k">שורה אחרי שורה</div>
+      <ol class="lines">${l.lines.map(([n,t])=>`<li><b class="ln">${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+    </div>
+  </div>
+  <div class="why3">
+    <div><div class="k">למה ככה</div><p>${esc(l.why)}</p></div>
+    <div><div class="k">למה זה יעיל</div><p>${esc(l.eff)}</p></div>
+    <div><div class="k">נסי בעצמך</div><p>${esc(l.try.split('|')[0])}</p>${l.try.includes('|')?`<code>${esc(l.try.split('|')[1])}</code>`:''}</div>
+  </div>
+</article>`).join('');
+
+// ---------- sound lab: the shown code IS the code that runs ----------
+let ctx = null;
+function audio() { ctx = ctx || new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+const lab = [
+ {t:'1. צליל ראשון',d:'מחולל צליל אחד, 440 הרץ (התו לה), חצי שנייה. זה הצליל הכי בסיסי שאפשר לייצר.',
+  f: function firstTone(ctx) {
+  const osc = ctx.createOscillator();      // a tone generator
+  osc.frequency.value = 440;              // the note A, in Hz
+  osc.connect(ctx.destination);           // cable to the speakers
+  osc.start();
+  osc.stop(ctx.currentTime + 0.5);        // stop after half a second
+}},
+ {t:'2. צורות גל',d:'אותו תו בארבע צורות גל, אחת אחרי השנייה: עגול רך, משולש, מסור צורב ומרובע חלול. צורת הגל היא ה"צבע" של הצליל.',
+  f: function waveforms(ctx) {
+  const t = ctx.currentTime;
+  ['sine', 'triangle', 'sawtooth', 'square'].forEach((type, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = type;
+    osc.frequency.value = 220;
+    const vol = ctx.createGain();          // a volume knob
+    vol.gain.value = 0.25;
+    osc.connect(vol).connect(ctx.destination);
+    osc.start(t + i * 0.6);
+    osc.stop(t + i * 0.6 + 0.5);
+  });
+}},
+ {t:'3. מעטפת עוצמה',d:'מה שהופך צפצוף לכלי נגינה. עלייה מהירה ודעיכה איטית נשמעות כמו פריטה. בלי מעטפת, הצליל נדלק ונכבה בבת אחת.',
+  f: function envelope(ctx) {
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.value = 330;
+  const vol = ctx.createGain();
+  vol.gain.setValueAtTime(0.0001, t);                     // silent
+  vol.gain.exponentialRampToValueAtTime(0.4, t + 0.01);   // fast attack
+  vol.gain.exponentialRampToValueAtTime(0.0001, t + 1.2); // slow decay
+  osc.connect(vol).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 1.3);
+}},
+ {t:'4. מסנן נפתח',d:'מסור דרך מסנן שמעביר רק נמוכים, והמסנן נפתח ונסגר. זה הסוד של צליל החצוצרות בפאנפרה.',
+  f: function filterSweep(ctx) {
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  osc.type = 'sawtooth';
+  osc.frequency.value = 110;
+  const filter = ctx.createBiquadFilter();               // a tone control
+  filter.type = 'lowpass';
+  filter.Q.value = 8;                                    // resonant peak
+  filter.frequency.setValueAtTime(200, t);
+  filter.frequency.exponentialRampToValueAtTime(4000, t + 0.6);
+  filter.frequency.exponentialRampToValueAtTime(200, t + 1.4);
+  const vol = ctx.createGain();
+  vol.gain.value = 0.2;
+  osc.connect(filter).connect(vol).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 1.5);
+}},
+ {t:'5. לייזר (חלל)',d:'גל מרובע שהגובה שלו צולל מהר מגבוה לנמוך. זה כל הסוד.',
+  f: function laser(ctx) {
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  osc.type = 'square';
+  osc.frequency.setValueAtTime(2400, t);
+  osc.frequency.exponentialRampToValueAtTime(180, t + 0.25); // dive
+  const vol = ctx.createGain();
+  vol.gain.setValueAtTime(0.12, t);
+  vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+  osc.connect(vol).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.3);
+}},
+ {t:'6. פיצוץ בועה (ממתקים)',d:'גל עגול שקופץ למטה בגובה תוך שבע מאיות שנייה. האוזן שומעת "פופ".',
+  f: function pop(ctx) {
+  const t = ctx.currentTime;
+  [0, 0.12, 0.2].forEach((at) => {
+    const f = 700 + Math.random() * 600;   // a little random each time
+    const osc = ctx.createOscillator();
+    osc.frequency.setValueAtTime(f, t + at);
+    osc.frequency.exponentialRampToValueAtTime(f * 0.35, t + at + 0.07);
+    const vol = ctx.createGain();
+    vol.gain.setValueAtTime(0.4, t + at);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.08);
+    osc.connect(vol).connect(ctx.destination);
+    osc.start(t + at);
+    osc.stop(t + at + 0.1);
+  });
+}},
+ {t:'7. דרבוקה (מצרים)',d:'"דום" הוא גל עגול נמוך שיורד קצת. "תק" הוא פרץ קצר של רעש לבן דרך מסנן צר. ביחד: קצב.',
+  f: function darbuka(ctx) {
+  const t = ctx.currentTime;
+  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  noise.getChannelData(0).forEach((_, i, d) => (d[i] = Math.random() * 2 - 1));
+  const doum = (at) => {
+    const osc = ctx.createOscillator();
+    osc.frequency.setValueAtTime(140, t + at);
+    osc.frequency.exponentialRampToValueAtTime(90, t + at + 0.3);
+    const vol = ctx.createGain();
+    vol.gain.setValueAtTime(0.6, t + at);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.35);
+    osc.connect(vol).connect(ctx.destination);
+    osc.start(t + at); osc.stop(t + at + 0.4);
+  };
+  const tek = (at) => {
+    const src = ctx.createBufferSource();
+    src.buffer = noise;                       // white noise
+    const band = ctx.createBiquadFilter();
+    band.type = 'bandpass'; band.frequency.value = 3200; band.Q.value = 2.5;
+    const vol = ctx.createGain();
+    vol.gain.setValueAtTime(0.5, t + at);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.07);
+    src.connect(band).connect(vol).connect(ctx.destination);
+    src.start(t + at); src.stop(t + at + 0.08);
+  };
+  doum(0); tek(0.25); tek(0.375); doum(0.5); tek(0.75);
+}},
+ {t:'8. פעמון ומטבע',d:'שלושה גלים עגולים ביחסים "לא נקיים" (פי 2.76 ופי 5.4). יחסים כאלה הם מה שהאוזן מזהה כמתכת.',
+  f: function bell(ctx) {
+  const t = ctx.currentTime;
+  [[1, 0.3, 1.4], [2.76, 0.12, 0.7], [5.4, 0.06, 0.35]].forEach(([ratio, gain, dur]) => {
+    const osc = ctx.createOscillator();
+    osc.frequency.value = 880 * ratio;
+    const vol = ctx.createGain();
+    vol.gain.setValueAtTime(gain, t);
+    vol.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(vol).connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur);
+  });
+}},
+];
+document.getElementById('labcards').innerHTML=lab.map((x,i)=>`<div class="labcard"><div class="labhead"><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div><button class="play" data-i="${i}" aria-label="נגני">▶ נגני</button></div><pre class="code">${esc(x.f.toString()).split('\n').map(l=>`<span>${l||' '}</span>`).join('')}</pre></div>`).join('');
+document.getElementById('labcards').addEventListener('click', (e) => {
+  const b = e.target.closest('button.play');
+  if (!b) return;
+  try { lab[+b.dataset.i].f(audio()); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 400); }
+  catch (err) { b.textContent = 'אין שמע בדפדפן הזה'; }
+});
 
 // folder tree
 const tag=(n,c)=>`<span class="tag" style="background:${c}">${n}</span>`;
