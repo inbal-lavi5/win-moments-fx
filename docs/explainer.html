@@ -93,6 +93,29 @@ pre.code span::before{counter-increment:ln;content:counter(ln);display:inline-bl
 button.play{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #fff0b0;background:var(--gold);color:#2a1400;font:600 16px Fredoka,Rubik,sans-serif;cursor:pointer}
 button.play:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button.play.on{transform:scale(.95);filter:brightness(1.2)}
+.startband{background:linear-gradient(180deg,#1d1846,#120f27)!important;border-top:3px solid var(--gold)}
+.lesson.live{border-color:#4b3f99}
+.lesson.live .lgrid{grid-template-columns:minmax(0,0.85fr) minmax(0,1.35fr)}
+.lesson.live pre.code{font-size:12.5px}
+@media(max-width:900px){.lesson.live .lgrid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#0d0b1e;border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;place-items:center;min-height:200px;color:var(--mute)}
+.stage canvas{display:block;border-radius:10px}
+.steps-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.steps-nav button,.chipbtn{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#15122e;color:var(--ink);font:500 15px Rubik,sans-serif;cursor:pointer}
+.steps-nav button[aria-selected=true],.chipbtn[aria-pressed=true]{background:var(--gold);color:#2a1400;border-color:#fff0b0;font-weight:700}
+.steps-nav button:focus-visible,.chipbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.explain{margin-top:12px;background:#15122e;border-radius:12px;padding:12px 14px}
+.explain p{margin:0;font-size:16px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.tog{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.counters span{background:#15122e;border-radius:10px;padding:8px;text-align:center;font-size:13px;color:var(--mute)}
+.counters b{display:block;font:700 22px Fredoka,sans-serif;color:#fff}
+pre.code span.hl{background:rgba(255,201,74,.16);box-shadow:inset -4px 0 0 var(--gold)}
+#gemcode{max-height:460px;overflow:auto}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 4px}
+nav a.go{color:#2a1400;background:var(--gold);font-weight:700}
 footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.spinray{animation:r 14s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes r{to{transform:rotate(360deg)}}}
 </style>
@@ -102,6 +125,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   <div>
     <h1>איך בנוי הפרויקט</h1>
     <p>מכונת מזל קטנה בדפדפן שכל המטרה שלה היא רגעי זכייה מרשימים. העמוד הזה מראה בתמונות מה כל כלי עושה, איך צוירו הסמלים, איך נוצר הסאונד, ואיפה כל דבר יושב בתיקייה.</p>
+    <p style="margin-top:16px"><a href="#start" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--gold);color:#2a1400;font:700 17px Fredoka,Rubik,sans-serif;text-decoration:none">התחילי ללמוד: שיעורים חיים עם קוד ↓</a></p>
     <div class="chips"><span class="chip">TypeScript</span><span class="chip">PixiJS</span><span class="chip">GSAP</span><span class="chip">Web Audio</span><span class="chip">lil-gui</span><span class="chip">Vite</span><span class="chip">Vitest</span></div>
   </div>
   <figure>
@@ -159,8 +183,95 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 </header>
 
 <nav aria-label="ניווט"><div class="wrap">
-  <a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#learn">שיעורים עם קוד</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#lab">מעבדת סאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
+  <a href="#start" class="go">התחילי כאן: שיעורים חיים</a><a href="#learn">עוד שיעורי קוד</a><a href="#lab">מעבדת סאונד</a><a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
 </div></nav>
+
+<section id="start" class="startband"><div class="wrap">
+  <h2>התחילי כאן: שיעורים חיים</h2>
+  <p class="lead">בשיעורים האלה הקוד רץ בתוך העמוד. לוחצים על שלב, רואים מה הוא מצייר, ובאותו מסך רואים בדיוק את השורות שציירו את זה. אלה אותן פקודות של מנוע הציור ושל ספריית האנימציה שהמשחק משתמש בהן.</p>
+
+  <article class="lesson live">
+    <div class="lhead"><span class="dot" style="background:var(--pink)">1</span><div><h3>מציירים יהלום בקוד, שכבה אחרי שכבה</h3><div class="en" style="color:var(--pink);font-size:15px">PixiJS Graphics</div></div></div>
+    <div class="steps-nav" id="gemnav" role="tablist" aria-label="שלבי הציור"></div>
+    <div class="lgrid">
+      <div>
+        <div class="stage" id="gemstage" aria-label="היהלום כפי שמצויר עד השלב הנבחר"></div>
+        <div class="explain" id="gemexplain"></div>
+      </div>
+      <div>
+        <div class="fname" id="gemfile"></div>
+        <pre class="code" id="gemcode"></pre>
+        <p class="hint">השורות המודגשות בצהוב הן מה שהשלב הזה הוסיף. הקוד המלא של כל הסמלים במשחק, באותה שיטה בדיוק, נמצא בקובץ:</p>
+        <code>src/view/symbols.ts → drawGem()</code>
+      </div>
+    </div>
+  </article>
+
+  <article class="lesson live">
+    <div class="lhead"><span class="dot" style="background:var(--gold)">2</span><div><h3>נחיתת הכותרת: אנימציה עם עקומות האטה</h3><div class="en" style="color:var(--gold);font-size:15px">GSAP timeline</div></div></div>
+    <div class="lgrid">
+      <div>
+        <div class="stage" id="titlestage" aria-label="הכותרת נוחתת"></div>
+        <div class="controls">
+          <button class="play" id="titleplay">▶ הפעילי</button>
+          <label class="tog"><input type="checkbox" id="slowmo"> הילוך איטי פי ארבעה</label>
+        </div>
+        <div class="controls" id="easebtns" role="group" aria-label="עקומת ההתייצבות"></div>
+        <div class="explain" id="titleexplain"></div>
+      </div>
+      <div>
+        <div class="fname">src/fx/Effects.ts → showTitle()</div>
+        <pre class="code" id="titlecode"></pre>
+      </div>
+    </div>
+  </article>
+
+  <article class="lesson live">
+    <div class="lhead"><span class="dot" style="background:var(--teal)">3</span><div><h3>חלקיקים: למה מאגר חוסך עבודה</h3><div class="en" style="color:var(--teal);font-size:15px">PixiJS Sprites + pool</div></div></div>
+    <div class="lgrid">
+      <div>
+        <div class="stage" id="partstage" aria-label="פרץ חלקיקים"></div>
+        <div class="controls"><button class="play" id="partplay">▶ פרץ של 120</button></div>
+        <div class="counters" id="partcount"></div>
+        <div class="explain"><p>לחצי כמה פעמים ברצף. המונה "נוצרו" עולה רק בהתחלה, ואחר כך כמעט רק "שומשו שוב" עולה. כל חלקיק שנגמר חוזר למאגר ומשמש את הפרץ הבא, ולכן הדפדפן לא צריך לעצור כדי לנקות זיכרון, וזה מה שמונע גמגום באמצע זכייה.</p></div>
+      </div>
+      <div>
+        <div class="fname">src/fx/Particles.ts</div>
+        <pre class="code" id="partcode"></pre>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section id="learn"><div class="wrap">
+  <h2>שיעורים: כל כלי, עם הקוד האמיתי מהפרויקט</h2>
+  <p class="lead">כל שיעור מראה קטע קוד אמיתי מהפרויקט, מסביר אותו שורה אחרי שורה, אומר למה בחרנו דווקא בדרך הזו ולמה היא יעילה, ונותן תרגיל קטן לנסות לבד.</p>
+  <div id="lessons"></div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2>מעבדת סאונד: איך הדפדפן מייצר צליל</h2>
+  <p class="lead">"לדפדפן יש סינתסייזר מובנה" אומר דבר מאוד מוחשי: כל דפדפן מודרני כולל יכולת שמע שנקראת בשם שמופיע מתחת. היא חלק מהדפדפן עצמו, כמו היכולת להציג וידאו, ולכן לא מתקינים כלום. הקוד יוצר "קופסאות" (מחולל צליל, מסנן, עוצמה), מחבר ביניהן בכבלים, והקופסה האחרונה מחוברת לרמקולים.</p>
+  <p class="en" style="color:var(--gold);font-size:18px;margin-bottom:6px">Web Audio API</p>
+  <div class="two" style="margin-bottom:22px">
+    <div class="card"><h3>שלושה דברים לזכור</h3>
+      <p>1. הכול מתחיל מאובייקט אחד: הקשר השמע. הוא השעון והלוח שעליו מחברים את הקופסאות.</p>
+      <p>2. כל קופסה היא צומת. מחברים צומת לצומת בפקודת חיבור, כמו כבל בין דוושות גיטרה.</p>
+      <p>3. כל שינוי מתוזמן מראש לפי השעון של הקשר. ככה מנגנים פאנפרה שלמה בשורה אחת, בדיוק של אלפית שנייה.</p>
+    </div>
+    <div class="card"><h3>למה ככה ולא קבצי שמע?</h3>
+      <p><b>משקל:</b> כל הסאונד של המשחק הוא כמה קילובייטים של קוד, במקום מגה־בייטים של קבצים. זה חשוב בטלפון.</p>
+      <p><b>גמישות:</b> אותו קוד מנגן כל נושא בסולם וכלים אחרים. נושא חדש לא צריך הקלטה חדשה.</p>
+      <p><b>חיות:</b> כל מטבע מקבל גובה אקראי, אז גשם מטבעות אף פעם לא נשמע כמו לופ.</p>
+      <p><b>החיסרון בכנות:</b> צליל מסונתז נשמע פחות "אמיתי" מהקלטה. באולפן אמיתי משלבים: מקליטים את הרגעים הגדולים, ומסנתזים את הקטנים והמשתנים. אפשר להחליף צליל בקובץ בכל רגע.</p>
+    </div>
+  </div>
+  <p style="margin-bottom:14px">לחצי על כל כפתור כדי לשמוע. הקוד שמוצג ליד כל כפתור הוא בדיוק הקוד שרץ כשלוחצים, והוא בנוי מאותם צעדים כמו בקובץ הסאונד של המשחק:</p>
+  <code>src/audio/Sfx.ts</code>
+  <div id="labcards" style="margin-top:18px"></div>
+  <div class="note"><p><b>איך זה מתחבר למשחק:</b> בקובץ הסאונד יש פונקציה כללית אחת שבונה "קול" (מחולל, מסנן, מעטפת, הד), ועליה בנויים כלי הנגינה. כל נושא בוחר ערכה: מצרים מנגנת עוד, חליל ודרבוקה; חלל מנגן לייזרים וסינתיסייזרים; ממתקים מנגנים מרימבה ופיצוצי בועות. הבחירה כתובה בהגדרות הנושא, בשדה שנקרא:</p><code>sound.kit</code></div>
+</div></section>
+
 
 <section id="stack"><div class="wrap">
   <h2>הכלים, ומה כל אחד עושה אצלנו</h2>
@@ -207,11 +318,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
-<section id="learn"><div class="wrap">
-  <h2>שיעורים: כל כלי, עם הקוד האמיתי מהפרויקט</h2>
-  <p class="lead">כל שיעור מראה קטע קוד אמיתי מהפרויקט, מסביר אותו שורה אחרי שורה, אומר למה בחרנו דווקא בדרך הזו ולמה היא יעילה, ונותן תרגיל קטן לנסות לבד.</p>
-  <div id="lessons"></div>
-</div></section>
+
 
 <section id="symbols"><div class="wrap">
   <h2>איך צוירו הסמלים</h2>
@@ -275,28 +382,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   </div>
 </div></section>
 
-<section id="lab"><div class="wrap">
-  <h2>מעבדת סאונד: איך הדפדפן מייצר צליל</h2>
-  <p class="lead">"לדפדפן יש סינתסייזר מובנה" אומר דבר מאוד מוחשי: כל דפדפן מודרני כולל יכולת שמע שנקראת בשם שמופיע מתחת. היא חלק מהדפדפן עצמו, כמו היכולת להציג וידאו, ולכן לא מתקינים כלום. הקוד יוצר "קופסאות" (מחולל צליל, מסנן, עוצמה), מחבר ביניהן בכבלים, והקופסה האחרונה מחוברת לרמקולים.</p>
-  <p class="en" style="color:var(--gold);font-size:18px;margin-bottom:6px">Web Audio API</p>
-  <div class="two" style="margin-bottom:22px">
-    <div class="card"><h3>שלושה דברים לזכור</h3>
-      <p>1. הכול מתחיל מאובייקט אחד: הקשר השמע. הוא השעון והלוח שעליו מחברים את הקופסאות.</p>
-      <p>2. כל קופסה היא צומת. מחברים צומת לצומת בפקודת חיבור, כמו כבל בין דוושות גיטרה.</p>
-      <p>3. כל שינוי מתוזמן מראש לפי השעון של הקשר. ככה מנגנים פאנפרה שלמה בשורה אחת, בדיוק של אלפית שנייה.</p>
-    </div>
-    <div class="card"><h3>למה ככה ולא קבצי שמע?</h3>
-      <p><b>משקל:</b> כל הסאונד של המשחק הוא כמה קילובייטים של קוד, במקום מגה־בייטים של קבצים. זה חשוב בטלפון.</p>
-      <p><b>גמישות:</b> אותו קוד מנגן כל נושא בסולם וכלים אחרים. נושא חדש לא צריך הקלטה חדשה.</p>
-      <p><b>חיות:</b> כל מטבע מקבל גובה אקראי, אז גשם מטבעות אף פעם לא נשמע כמו לופ.</p>
-      <p><b>החיסרון בכנות:</b> צליל מסונתז נשמע פחות "אמיתי" מהקלטה. באולפן אמיתי משלבים: מקליטים את הרגעים הגדולים, ומסנתזים את הקטנים והמשתנים. אפשר להחליף צליל בקובץ בכל רגע.</p>
-    </div>
-  </div>
-  <p style="margin-bottom:14px">לחצי על כל כפתור כדי לשמוע. הקוד שמוצג ליד כל כפתור הוא בדיוק הקוד שרץ כשלוחצים, והוא בנוי מאותם צעדים כמו בקובץ הסאונד של המשחק:</p>
-  <code>src/audio/Sfx.ts</code>
-  <div id="labcards" style="margin-top:18px"></div>
-  <div class="note"><p><b>איך זה מתחבר למשחק:</b> בקובץ הסאונד יש פונקציה כללית אחת שבונה "קול" (מחולל, מסנן, מעטפת, הד), ועליה בנויים כלי הנגינה. כל נושא בוחר ערכה: מצרים מנגנת עוד, חליל ודרבוקה; חלל מנגן לייזרים וסינתיסייזרים; ממתקים מנגנים מרימבה ופיצוצי בועות. הבחירה כתובה בהגדרות הנושא, בשדה שנקרא:</p><code>sound.kit</code></div>
-</div></section>
+
 
 <section id="moment"><div class="wrap">
   <h2>רגע של מגה, שנייה אחרי שנייה</h2>
@@ -317,6 +403,8 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 
 <footer class="wrap">נבנה עם בינה מלאכותית כעוזרת קוד. דצמבר 2026.</footer>
 
+<script src="lib/pixi.min.js"></script>
+<script src="lib/gsap.min.js"></script>
 <script>
 {
 const C={gold:'#ffc94a',pink:'#ff5fa8',teal:'#5fe0c8',violet:'#9b7bff',mute:'#a9a1d6'};
@@ -629,6 +717,222 @@ document.getElementById('labcards').addEventListener('click', (e) => {
   try { lab[+b.dataset.i].f(audio()); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 400); }
   catch (err) { b.textContent = 'אין שמע בדפדפן הזה'; }
 });
+
+// ================= live lessons (real PixiJS + GSAP, loaded from lib/) =================
+const codeHTML = (src, hi = []) => esc(src).split('\n').map((l, i) => `<span class="${hi.includes(i) ? 'hl' : ''}">${l || ' '}</span>`).join('');
+async function makeStage(el, w = 340, h = 300) {
+  const app = new PIXI.Application();
+  await app.init({ width: w, height: h, backgroundColor: 0x0d0b1e, antialias: true, resolution: Math.min(2, devicePixelRatio || 1), autoDensity: true });
+  app.canvas.style.width = '100%'; app.canvas.style.height = 'auto'; app.canvas.style.maxWidth = w + 'px';
+  el.appendChild(app.canvas);
+  return app;
+}
+
+// ---- lesson 1: gem, step by step. Each step is a real function; the page shows its source and runs it. ----
+const gemSteps = [
+ {t:'צללית', d:'מתחילים מצורה שטוחה: מתומן. מחשבים את שמונת הקודקודים על עיגול, ומציירים מצולע אחד בצבע אחד. זה כמו צללית בשלב הסקיצה.',
+  f: function silhouette(gem, s) {
+    // 8 points on a circle = an octagon
+    s.pts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      s.pts.push(Math.cos(a) * 90, Math.sin(a) * 100);
+    }
+    s.body = new PIXI.Graphics().poly(s.pts).fill(0xc2185b);
+    gem.addChild(s.body);
+  }},
+ {t:'מעבר צבע', d:'מחליפים את הצבע האחיד במעבר: ורוד בהיר למעלה, בורדו כהה למטה. כבר יש תחושה של אור שמגיע מלמעלה.',
+  f: function gradient(gem, s) {
+    const grad = new PIXI.FillGradient({
+      type: 'linear', start: { x: 0, y: 0 }, end: { x: 0, y: 1 },
+      colorStops: [
+        { offset: 0, color: '#ff8cc4' },
+        { offset: 0.55, color: '#e0337f' },
+        { offset: 1, color: '#8e1048' },
+      ],
+    });
+    s.body.clear().poly(s.pts).fill(grad);
+  }},
+ {t:'פאות לפי האור', d:'כאן הקסם: לכל פאה בודקים כמה היא פונה לכיוון האור (למעלה משמאל). פאה שפונה לאור מקבלת גוון בהיר, פאה שפונה הפוך מקבלת כהה. זו אותה נוסחה בדיוק כמו בקובץ הסמלים של המשחק.',
+  f: function facets(gem, s) {
+    const L = { x: -0.55, y: -0.83 };              // light from top-left
+    const facets = new PIXI.Graphics();
+    const inner = s.pts.map((v) => v * 0.55);     // the flat top of the gem
+    for (let i = 0; i < 8; i++) {
+      const j = (i + 1) % 8;
+      const mx = (s.pts[i * 2] + s.pts[j * 2]) / 2, my = (s.pts[i * 2 + 1] + s.pts[j * 2 + 1]) / 2;
+      const len = Math.hypot(mx, my);
+      const d = (mx / len) * L.x + (my / len) * L.y; // -1 (away) .. 1 (facing)
+      const color = d > 0 ? mix(0xe0337f, 0xffffff, d * 0.45) : mix(0xe0337f, 0x000000, -d * 0.55);
+      facets.poly([s.pts[i * 2], s.pts[i * 2 + 1], s.pts[j * 2], s.pts[j * 2 + 1],
+                   inner[j * 2], inner[j * 2 + 1], inner[i * 2], inner[i * 2 + 1]]).fill(color);
+    }
+    facets.poly(inner).fill(0xff6fae);
+    gem.addChild(facets);
+  }},
+ {t:'קו מתאר', d:'קו כהה ועבה סביב הצורה, עם פינות מעוגלות. זה מה שמפריד את הסמל מהרקע, בדיוק כמו קו דיו באיור.',
+  f: function outline(gem, s) {
+    const line = new PIXI.Graphics()
+      .poly(s.pts)
+      .stroke({ width: 6, color: 0x5a0b2e, join: 'round' });
+    gem.addChild(line);
+  }},
+ {t:'ברק', d:'כתם לבן מוטה בפינה העליונה, ופס אור דק על הקצה. העין מפרשת את זה כמשטח מבריק.',
+  f: function gloss(gem, s) {
+    const shine = new PIXI.Graphics().ellipse(0, 0, 16, 8).fill({ color: 0xffffff, alpha: 0.85 });
+    shine.position.set(-28, -48);
+    shine.rotation = -0.5;
+    const rim = new PIXI.Graphics()
+      .moveTo(s.pts[12], s.pts[13]).lineTo(s.pts[14], s.pts[15]).lineTo(s.pts[0], s.pts[1])
+      .stroke({ width: 3, color: 0xffffff, alpha: 0.7, cap: 'round' });
+    gem.addChild(shine, rim);
+  }},
+ {t:'צל וניצוץ', d:'צל רך מתחת (אותה צורה, שחורה, מטושטשת ומוזזת למטה), וכוכב ניצוץ קטן. עכשיו הסמל "יושב" על המסך ומוכן למשחק.',
+  f: function shadowAndSparkle(gem, s) {
+    const shadow = new PIXI.Graphics().poly(s.pts).fill({ color: 0x000000, alpha: 0.5 });
+    shadow.filters = [new PIXI.BlurFilter({ strength: 8 })];
+    shadow.position.set(6, 12);
+    gem.addChildAt(shadow, 0);                     // behind everything
+    const star = new PIXI.Graphics()
+      .star(0, 0, 4, 14, 3)                        // 4 points, outer 14, inner 3
+      .fill(0xffffff);
+    star.position.set(48, -62);
+    gem.addChild(star);
+  }},
+];
+function mix(a, b, t) {
+  const r = (a >> 16) + (((b >> 16) - (a >> 16)) * t), g = ((a >> 8) & 255) + ((((b >> 8) & 255) - ((a >> 8) & 255)) * t), bl = (a & 255) + (((b & 255) - (a & 255)) * t);
+  return (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(bl);
+}
+let gemApp, gemRoot, gemStep = gemSteps.length - 1;
+function drawGemUpTo(k) {
+  gemRoot.removeChildren().forEach((c) => c.destroy({ children: true }));
+  const s = {};
+  for (let i = 0; i <= k; i++) gemSteps[i].f(gemRoot, s);
+  // show all code so far, highlight this step's lines
+  const parts = gemSteps.slice(0, k + 1).map((x) => x.f.toString());
+  let lines = [], hi = [];
+  parts.forEach((p, i) => { const ls = p.split('\n'); if (i === k) hi = ls.map((_, j) => lines.length + j); lines = lines.concat(ls, ['']); });
+  document.getElementById('gemcode').innerHTML = codeHTML(lines.join('\n').trimEnd(), hi);
+  document.getElementById('gemexplain').innerHTML = `<p><b>שלב ${k + 1}: ${esc(gemSteps[k].t)}.</b> ${esc(gemSteps[k].d)}</p>`;
+  document.getElementById('gemfile').textContent = 'step ' + (k + 1) + ' of ' + gemSteps.length;
+  document.querySelectorAll('#gemnav button').forEach((b, i) => { b.setAttribute('aria-selected', i === k); });
+  const firstHi = document.querySelector('#gemcode .hl'); if (firstHi) document.getElementById('gemcode').scrollTop = firstHi.offsetTop - 40;
+}
+
+// ---- lesson 2: title slam ----
+const eases = [['elastic.out(1, 0.45)','קפיץ'],['back.out(3)','קפיצה קטנה'],['power2.out','חלק'],['none','בלי האטה']];
+let settleEase = eases[0][0];
+function titleCode(ease) { return `const land = gsap.timeline();
+// 1. fall in: big and invisible -> normal size, speeding up like a falling object
+land.fromTo(title.scale, { x: 2.6, y: 2.6 },
+            { x: 1, y: 1, duration: 0.32, ease: 'power3.in' }, 0)
+    .fromTo(title, { alpha: 0 }, { alpha: 1, duration: 0.2 }, 0)
+// 2. impact at 0.32s: flash + shake (sound too, in the game)
+    .call(() => { flash(); shake(); }, [], 0.32)
+// 3. squash: wide and short for a split second
+    .to(title.scale, { x: 1.12, y: 0.86, duration: 0.08 }, 0.32)
+// 4. settle back to normal with a spring
+    .to(title.scale, { x: 1, y: 1, duration: 0.5,
+                       ease: '${ease}' }, 0.4);`; }
+let titleApp, title, titleFlash, titleRoot;
+function runTitle() {
+  gsap.globalTimeline.timeScale(document.getElementById('slowmo').checked ? 0.25 : 1);
+  gsap.killTweensOf([title, title.scale, titleFlash, titleRoot]);
+  const flash = () => gsap.fromTo(titleFlash, { alpha: 0.8 }, { alpha: 0, duration: 0.4 });
+  const shake = () => gsap.fromTo(titleRoot, { x: 0 }, { x: 0, duration: 0.4, ease: 'none',
+    onUpdate() { const k = 1 - this.progress(); titleRoot.x = (Math.random() * 2 - 1) * 10 * k; titleRoot.y = (Math.random() * 2 - 1) * 10 * k; } });
+  // the exact code shown on the right:
+  const land = gsap.timeline();
+  land.fromTo(title.scale, { x: 2.6, y: 2.6 }, { x: 1, y: 1, duration: 0.32, ease: 'power3.in' }, 0)
+      .fromTo(title, { alpha: 0 }, { alpha: 1, duration: 0.2 }, 0)
+      .call(() => { flash(); shake(); }, [], 0.32)
+      .to(title.scale, { x: 1.12, y: 0.86, duration: 0.08 }, 0.32)
+      .to(title.scale, { x: 1, y: 1, duration: 0.5, ease: settleEase }, 0.4);
+}
+function showTitleCode() {
+  document.getElementById('titlecode').innerHTML = codeHTML(titleCode(settleEase), [10, 11]);
+  document.querySelectorAll('#easebtns button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.e === settleEase));
+  document.getElementById('titleexplain').innerHTML = '<p>ציר זמן הוא כמו שכבה בתוכנת אנימציה. המספר האחרון בכל שורה הוא <b>מתי</b> הצעד מתחיל, בשניות. נסי להחליף את עקומת ההתייצבות למטה, ותראי בעיניים מה זה "האטה": אותה תנועה, תחושה אחרת לגמרי. בהילוך איטי רואים את המעיכה בשנייה 0.32.</p>';
+}
+
+// ---- lesson 3: particle pool ----
+const partSrc = `const pool = [];                          // finished sprites wait here
+let created = 0, reused = 0;
+
+function burst(n) {
+  for (let i = 0; i < n; i++) {
+    let sprite = pool.pop();                 // 1. try the pool first
+    if (sprite) reused++;
+    else { sprite = new PIXI.Sprite(coinTexture); created++; }   // 2. only then make one
+    sprite.vx = (Math.random() - 0.5) * 500;
+    sprite.vy = -300 - Math.random() * 400;
+    sprite.life = 1.2 + Math.random() * 0.6;
+    sprite.position.set(170, 230);
+    layer.addChild(sprite);
+    live.push(sprite);
+  }
+}
+
+app.ticker.add((t) => {                      // every frame
+  const dt = t.deltaMS / 1000;
+  for (let i = live.length - 1; i >= 0; i--) {
+    const p = live[i];
+    p.vy += 900 * dt;                        // gravity
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.life -= dt;
+    if (p.life <= 0) {                       // 3. done: back to the pool, not deleted
+      layer.removeChild(p); pool.push(p); live.splice(i, 1);
+    }
+  }
+});`;
+
+(async () => {
+  if (!window.PIXI || !window.gsap) {
+    document.querySelectorAll('.stage').forEach((el) => (el.textContent = 'לא הצלחתי לטעון את מנוע הציור בדפדפן הזה.'));
+    return;
+  }
+  try {
+    // lesson 1
+    gemApp = await makeStage(document.getElementById('gemstage'));
+    gemRoot = new PIXI.Container(); gemRoot.position.set(170, 150); gemApp.stage.addChild(gemRoot);
+    document.getElementById('gemnav').innerHTML = gemSteps.map((x, i) => `<button role="tab" data-i="${i}">${i + 1}. ${esc(x.t)}</button>`).join('');
+    document.getElementById('gemnav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) drawGemUpTo(+b.dataset.i); });
+    drawGemUpTo(0);
+
+    // lesson 2
+    titleApp = await makeStage(document.getElementById('titlestage'), 340, 220);
+    titleRoot = new PIXI.Container(); titleApp.stage.addChild(titleRoot);
+    const rays = new PIXI.Graphics(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; rays.poly([0, 0, Math.cos(a - 0.12) * 300, Math.sin(a - 0.12) * 300, Math.cos(a + 0.12) * 300, Math.sin(a + 0.12) * 300]).fill({ color: 0xffc94a, alpha: 0.08 }); }
+    rays.position.set(170, 110); titleRoot.addChild(rays);
+    gsap.to(rays, { rotation: Math.PI * 2, duration: 30, repeat: -1, ease: 'none' });
+    title = new PIXI.Text({ text: 'BIG WIN', style: { fontFamily: 'Fredoka, Arial Black, sans-serif', fontWeight: '700', fontSize: 64, fill: 0xffd75a, stroke: { color: 0x7a3a00, width: 8, join: 'round' }, dropShadow: { color: 0x000000, alpha: 0.6, blur: 6, distance: 4 } } });
+    title.anchor.set(0.5); title.position.set(170, 110); titleRoot.addChild(title);
+    titleFlash = new PIXI.Graphics().rect(0, 0, 340, 220).fill(0xffffff); titleFlash.alpha = 0; titleApp.stage.addChild(titleFlash);
+    document.getElementById('easebtns').innerHTML = eases.map(([e, n]) => `<button class="chipbtn" data-e="${esc(e)}">${esc(n)}</button>`).join('');
+    document.getElementById('easebtns').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; settleEase = b.dataset.e; showTitleCode(); runTitle(); });
+    document.getElementById('titleplay').addEventListener('click', runTitle);
+    document.getElementById('slowmo').addEventListener('change', runTitle);
+    showTitleCode();
+
+    // lesson 3
+    const partApp = await makeStage(document.getElementById('partstage'), 340, 260);
+    const coinG = new PIXI.Graphics().circle(0, 0, 7).fill(0xffc94a).circle(0, 0, 7).stroke({ width: 2, color: 0x9a5a00 }).circle(-2, -2, 2).fill(0xfff4c0);
+    const coinTexture = partApp.renderer.generateTexture(coinG);
+    const layer = new PIXI.Container(); partApp.stage.addChild(layer);
+    const live = [];
+    const app = partApp;
+    // run the exact source shown on the right
+    const run = new Function('PIXI', 'app', 'layer', 'live', 'coinTexture', partSrc + '\nreturn { burst, stats: () => ({ created, reused, pool: pool.length, live: live.length }) };');
+    const api = run(PIXI, app, layer, live, coinTexture);
+    document.getElementById('partcode').innerHTML = codeHTML(partSrc, [5, 6, 7, 24, 25]);
+    const show = () => { const s = api.stats(); document.getElementById('partcount').innerHTML = `<span><b>${s.created}</b> נוצרו</span><span><b>${s.reused}</b> שומשו שוב</span><span><b>${s.live}</b> באוויר</span><span><b>${s.pool}</b> מחכים במאגר</span>`; };
+    partApp.ticker.add(show); show();
+    document.getElementById('partplay').addEventListener('click', () => api.burst(120));
+  } catch (err) {
+    console.error(err);
+  }
+})();
 
 // folder tree
 const tag=(n,c)=>`<span class="tag" style="background:${c}">${n}</span>`;
