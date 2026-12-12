@@ -66,7 +66,7 @@ export interface Theme {
 export const THEMES: Theme[] = [
   {
     id: 'egypt',
-    sound: { root: 220, wave: 'triangle', sparkle: 0.7, scale: MODES.phrygianDominant, prog: [0, 1, 6, 0] },
+    sound: { root: 220, wave: 'triangle', sparkle: 0.7, scale: MODES.phrygianDominant, prog: [0, 1, 6, 0], kit: 'egypt' },
     name: 'Egypt',
     scene: 'desert',
     palette: { background: 0x140f2e, primary: 0xd9a930, secondary: 0x2456b8, highlight: 0xffe08a, accent: 0x7a2a12 },
@@ -93,7 +93,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'space',
-    sound: { root: 196, wave: 'sawtooth', sparkle: 0.9, scale: MODES.lydian, prog: [0, 1, 4, 0] },
+    sound: { root: 196, wave: 'sawtooth', sparkle: 0.9, scale: MODES.lydian, prog: [0, 1, 4, 0], kit: 'space' },
     name: 'Space',
     scene: 'space',
     palette: { background: 0x070822, primary: 0x7b2ff7, secondary: 0x00e5ff, highlight: 0xff3cac, accent: 0xffd23f },
@@ -121,7 +121,7 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'candy',
-    sound: { root: 261.63, wave: 'sine', sparkle: 0.5, scale: MODES.major, prog: [0, 3, 4, 0] },
+    sound: { root: 261.63, wave: 'sine', sparkle: 0.5, scale: MODES.major, prog: [0, 3, 4, 0], kit: 'candy' },
     name: 'Candy',
     scene: 'candy',
     palette: { background: 0xffe3f0, primary: 0xff5fa8, secondary: 0x7fd8be, highlight: 0xffc857, accent: 0x9b5de5 },
