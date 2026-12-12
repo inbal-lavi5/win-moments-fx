@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך בנוי Win Moments FX</title>
+<meta name="claude:search" content="A dark visual explainer, in Hebrew, of how a browser slot-machine effects demo is built. Diagrams show the screen layers and which library draws each, the tech stack as cards, how a vector symbol is painted layer by layer, how sounds are synthesised from oscillators, filters and reverb, and a timeline of a mega win moment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120f27;--band:#1a1638;--card:#221d48;--line:#3a3274;--ink:#ece8ff;--mute:#a9a1d6;--gold:#ffc94a;--pink:#ff5fa8;--teal:#5fe0c8;--violet:#9b7bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);color:#fff}
+h2{font-size:clamp(26px,3.4vw,36px);color:#fff;margin-bottom:8px}
+h3{font-size:19px;color:#fff}
+p{margin:0 0 10px;max-width:68ch}
+code,.en{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.en{font-family:Fredoka,sans-serif;font-size:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid #2a2456}
+section:nth-of-type(even){background:var(--band)}
+.lead{color:var(--mute);font-size:17px;margin-bottom:26px}
+nav{position:sticky;top:0;z-index:5;background:rgba(18,15,39,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2a2456}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:9px;font-size:14px}
+nav a:hover,nav a:focus-visible{color:#fff;background:var(--card);outline:none}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding:48px 0 40px}
+.hero p{color:var(--mute);font-size:18px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;direction:ltr}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{max-width:100%;height:auto;display:block;direction:ltr}
+figure{margin:0}.wide{overflow-x:auto}.wide svg{min-width:680px}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;align-items:center;gap:12px;direction:ltr;justify-content:flex-end}
+.card .top h3{font-size:20px}
+.dot{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:700 15px Fredoka,sans-serif;color:#120f27;flex:none}
+.k{font-size:13px;color:var(--gold);font-weight:700;margin-top:4px}
+.card p{margin:0;font-size:15.5px}
+.card code{display:block;background:#15122e;border-radius:8px;padding:6px 10px;color:var(--teal);text-align:left;margin-top:2px;overflow-wrap:anywhere}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.step svg{margin:0 auto 6px;width:100%;max-width:150px}
+.step b{display:block;color:#fff;font-family:Fredoka,Rubik;font-size:16px}
+.step span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* timeline */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 10px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:10px;margin-bottom:9px}
+.row .lab{font-size:14px;color:var(--mute)}
+.track{position:relative;height:26px;background:#15122e;border-radius:8px;direction:ltr}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:6px}
+.axis{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px}
+.ticks{display:flex;justify-content:space-between;direction:ltr;color:var(--mute);font-size:13px}
+.marks{direction:ltr;position:relative;height:40px;margin-top:6px}
+.mark{position:absolute;top:0;transform:translateX(-50%);font-size:13px;color:#fff;background:#15122e;border:1px solid var(--line);border-radius:7px;padding:2px 7px;white-space:nowrap}
+/* recipes */
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
+.rec .card{gap:4px}
+.tree{background:#15122e;border:1px solid var(--line);border-radius:16px;padding:18px;direction:ltr;text-align:left;font:14px/1.9 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.tree i{font-style:normal;color:var(--mute)}
+.tree b{color:var(--gold);font-weight:500}
+.tag{display:inline-block;font:600 11px Fredoka,sans-serif;padding:0 7px;border-radius:6px;margin-left:6px;color:#120f27;vertical-align:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px;padding:12px 16px;margin-top:18px;max-width:80ch}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.spinray{animation:r 14s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes r{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <h1>איך בנוי הפרויקט</h1>
+    <p>מכונת מזל קטנה בדפדפן שכל המטרה שלה היא רגעי זכייה מרשימים. העמוד הזה מראה בתמונות מה כל כלי עושה, איך צוירו הסמלים, איך נוצר הסאונד, ואיפה כל דבר יושב בתיקייה.</p>
+    <div class="chips"><span class="chip">TypeScript</span><span class="chip">PixiJS</span><span class="chip">GSAP</span><span class="chip">Web Audio</span><span class="chip">lil-gui</span><span class="chip">Vite</span><span class="chip">Vitest</span></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 720 430" role="img" aria-label="The game screen pulled apart into five stacked layers, each labelled with the tool that draws it">
+      <defs>
+        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2163"/><stop offset="1" stop-color="#151033"/></linearGradient>
+      </defs>
+      <!-- layer 5: panel -->
+      <g transform="translate(0,0)">
+        <path d="M250 20 L520 20 L470 80 L200 80 Z" fill="#2a2456" stroke="#9b7bff" stroke-width="2"/>
+        <rect x="300" y="38" width="90" height="8" rx="4" fill="#ff5fa8"/><rect x="300" y="54" width="140" height="8" rx="4" fill="#ffc94a"/>
+        <text x="532" y="44" fill="#fff" font-family="Rubik" font-size="15" text-anchor="start">חלונית מחוונים</text>
+        <text x="532" y="64" fill="#9b7bff" font-family="Fredoka" font-size="13">lil-gui</text>
+      </g>
+      <!-- layer 4: title + particles -->
+      <g transform="translate(0,82)">
+        <path d="M250 20 L520 20 L470 80 L200 80 Z" fill="rgba(255,201,74,.08)" stroke="#ffc94a" stroke-width="2"/>
+        <text x="352" y="60" fill="#ffc94a" font-family="Fredoka" font-weight="700" font-size="22" text-anchor="middle">BIG WIN</text>
+        <circle cx="260" cy="40" r="4" fill="#ffc94a"/><circle cx="452" cy="36" r="5" fill="#ff5fa8"/><circle cx="430" cy="64" r="3" fill="#fff"/><circle cx="276" cy="66" r="3" fill="#5fe0c8"/>
+        <text x="532" y="44" fill="#fff" font-family="Rubik" font-size="15">כותרת, חלקיקים, הבזק</text>
+        <text x="532" y="64" fill="#ffc94a" font-family="Fredoka" font-size="13">PixiJS + GSAP</text>
+      </g>
+      <!-- layer 3: reels -->
+      <g transform="translate(0,164)">
+        <path d="M250 20 L520 20 L470 80 L200 80 Z" fill="#1d1846" stroke="#ff5fa8" stroke-width="2"/>
+        <g fill="none" stroke="#ff5fa8" stroke-width="1.5" opacity=".7"><path d="M302 20 L252 80M356 20 L306 80M410 20 L360 80M464 20 L414 80"/></g>
+        <polygon points="275,38 285,50 275,62 265,50" fill="#9b7bff"/><circle cx="330" cy="50" r="9" fill="#ffc94a"/><polygon points="385,40 395,60 375,60" fill="#5fe0c8"/><rect x="430" y="42" width="16" height="16" rx="4" fill="#ff5fa8"/>
+        <text x="532" y="44" fill="#fff" font-family="Rubik" font-size="15">גלגלים וסמלים</text>
+        <text x="532" y="64" fill="#ff5fa8" font-family="Fredoka" font-size="13">PixiJS Graphics</text>
+      </g>
+      <!-- layer 2: background -->
+      <g transform="translate(0,246)">
+        <path d="M250 20 L520 20 L470 80 L200 80 Z" fill="url(#gb)" stroke="#5fe0c8" stroke-width="2"/>
+        <path d="M280 80 L330 40 L380 80Z M360 80 L400 50 L440 80Z" fill="#3a2f7a"/>
+        <text x="532" y="44" fill="#fff" font-family="Rubik" font-size="15">רקע ואווירה</text>
+        <text x="532" y="64" fill="#5fe0c8" font-family="Fredoka" font-size="13">PixiJS</text>
+      </g>
+      <!-- layer 1: sound -->
+      <g transform="translate(0,328)">
+        <path d="M250 20 L520 20 L470 80 L200 80 Z" fill="none" stroke="#a9a1d6" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M240 50 q10 -22 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#a9a1d6" stroke-width="2.5" transform="translate(-6,0)"/>
+        <text x="532" y="44" fill="#fff" font-family="Rubik" font-size="15">סאונד ומוזיקה</text>
+        <text x="532" y="64" fill="#a9a1d6" font-family="Fredoka" font-size="13">Web Audio</text>
+      </g>
+      <!-- spine -->
+      <g stroke="#3a3274" stroke-width="2" stroke-dasharray="3 5"><line x1="200" y1="80" x2="200" y2="408"/><line x1="470" y1="80" x2="470" y2="408"/></g>
+      <text x="40" y="200" fill="#ece8ff" font-family="Fredoka" font-size="15" text-anchor="start">TypeScript</text>
+      <text x="40" y="222" fill="#a9a1d6" font-family="Rubik" font-size="13" text-anchor="start">הקוד שמנהל</text>
+      <text x="40" y="240" fill="#a9a1d6" font-family="Rubik" font-size="13" text-anchor="start">את כל השכבות</text>
+      <path d="M150 215 L190 215" stroke="#ece8ff" stroke-width="2" marker-end="url(#ah)"/>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ece8ff"/></marker></defs>
+    </svg>
+    <figcaption>המסך של המשחק מפורק לשכבות. כל שכבה מצוירת בכלי אחר, והקוד מנהל את כולן.</figcaption>
+  </figure>
+</header>
+
+<nav aria-label="ניווט"><div class="wrap">
+  <a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
+</div></nav>
+
+<section id="stack"><div class="wrap">
+  <h2>הכלים, ומה כל אחד עושה אצלנו</h2>
+  <p class="lead">כל הכלים חינמיים ובקוד פתוח. לכל כרטיס: מה זה, בשביל מה השתמשנו בו, למה דווקא הוא, ואיפה הוא יושב.</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+  <h2>מקוד למסך</h2>
+  <p class="lead">מה קורה מהרגע שכותבים קוד ועד שהמשחק רץ בדפדפן, ומה קורה בכל פריים.</p>
+  <div class="two">
+    <figure>
+      <svg viewBox="0 0 560 300" role="img" aria-label="Build pipeline: source files are bundled by Vite into a dist folder, which is uploaded to a website and opened in a browser">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffc94a"/></marker></defs>
+        <g font-family="Rubik" font-size="14" text-anchor="middle" fill="#ece8ff">
+          <rect x="400" y="30" width="140" height="80" rx="14" fill="#221d48" stroke="#9b7bff"/><text x="470" y="62">קבצי הקוד</text><text x="470" y="86" font-family="ui-monospace,monospace" font-size="13" fill="#5fe0c8">src/</text>
+          <rect x="210" y="30" width="140" height="80" rx="14" fill="#221d48" stroke="#ffc94a"/><text x="280" y="62" font-family="Fredoka" font-size="17" fill="#ffc94a">Vite</text><text x="280" y="86">אורז ומקטין</text>
+          <rect x="20" y="30" width="140" height="80" rx="14" fill="#221d48" stroke="#5fe0c8"/><text x="90" y="62">חבילה מוכנה</text><text x="90" y="86" font-family="ui-monospace,monospace" font-size="13" fill="#5fe0c8">dist/</text>
+          <rect x="20" y="190" width="140" height="80" rx="14" fill="#221d48" stroke="#ff5fa8"/><text x="90" y="222">אתר</text><text x="90" y="246" font-size="13" fill="#a9a1d6">הדמו, ובהמשך איץ׳</text>
+          <rect x="210" y="190" width="140" height="80" rx="14" fill="#221d48" stroke="#ff5fa8"/><text x="280" y="222">דפדפן</text><text x="280" y="246" font-size="13" fill="#a9a1d6">מחשב או טלפון</text>
+          <rect x="400" y="190" width="140" height="80" rx="14" fill="#15122e" stroke="#3a3274"/><text x="470" y="222" font-family="Fredoka" fill="#ffc94a">Vitest</text><text x="470" y="246" font-size="13" fill="#a9a1d6">בודק את החשבון</text>
+        </g>
+        <g stroke="#ffc94a" stroke-width="2" fill="none">
+          <path d="M398 70 H354" marker-end="url(#a2)"/><path d="M208 70 H164" marker-end="url(#a2)"/><path d="M90 112 V186" marker-end="url(#a2)"/><path d="M162 230 H206" marker-end="url(#a2)"/>
+          <path d="M470 112 V186" stroke="#3a3274" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+        </g>
+      </svg>
+      <figcaption>הקוד נכתב בקבצים קטנים. הכלי שאורז מאחד אותם לחבילה אחת קלה, ואותה מעלים לאתר.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 400 300" role="img" aria-label="The frame loop: 60 times a second GSAP updates numbers and PixiJS redraws the screen">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff5fa8"/></marker></defs>
+        <circle cx="200" cy="150" r="104" fill="none" stroke="#3a3274" stroke-width="2" stroke-dasharray="5 6"/>
+        <g font-family="Rubik" font-size="14" text-anchor="middle" fill="#ece8ff">
+          <rect x="130" y="22" width="140" height="56" rx="12" fill="#221d48" stroke="#ffc94a"/><text x="200" y="46" font-family="Fredoka" fill="#ffc94a">GSAP</text><text x="200" y="66" font-size="13">משנה מספרים</text>
+          <rect x="262" y="160" width="128" height="56" rx="12" fill="#221d48" stroke="#ff5fa8"/><text x="326" y="184" font-family="Fredoka" fill="#ff5fa8">PixiJS</text><text x="326" y="204" font-size="13">מצייר מחדש</text>
+          <rect x="10" y="160" width="128" height="56" rx="12" fill="#221d48" stroke="#5fe0c8"/><text x="74" y="184">מסך</text><text x="74" y="204" font-size="13">תמונה חדשה</text>
+          <text x="200" y="146" font-family="Fredoka" font-size="34" fill="#fff">60</text><text x="200" y="170" font-size="13" fill="#a9a1d6">פעמים בשנייה</text>
+        </g>
+        <g stroke="#ff5fa8" stroke-width="2" fill="none"><path d="M276 64 Q330 90 330 154" marker-end="url(#a3)"/><path d="M260 220 Q200 260 142 214" marker-end="url(#a3)"/><path d="M70 156 Q70 90 126 60" marker-end="url(#a3)"/></g>
+      </svg>
+      <figcaption>בכל פריים ספריית האנימציה מזיזה ערכים (גודל, מיקום, שקיפות), ומנוע הציור מצייר את התמונה מחדש.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="symbols"><div class="wrap">
+  <h2>איך צוירו הסמלים</h2>
+  <p class="lead">שום תמונה לא הורדה. כל סמל הוא ציור וקטורי שנכתב בקוד, שכבה על שכבה, בדיוק כמו באיור ידני. האור תמיד מגיע מלמעלה משמאל, וזה מה שגורם לכל הסמלים להיראות שייכים לאותו עולם.</p>
+  <div class="steps" id="gemsteps"></div>
+  <div class="note">
+    <p><b>איפה זה בקוד:</b> כל הצורות (חרפושית, עין, פירמידה, טיל, סופגנייה ועוד עשרים) כתובות בקובץ אחד. קובץ שני מחזיק את עזרי המעברים והצבעים.</p>
+    <code>src/view/symbols.ts</code><br><code>src/view/paint.ts</code>
+    <p style="margin-top:10px"><b>להחליף בציור אמיתי:</b> לכל סמל בהגדרות הנושא יש שדה תמונה. מכניסים שם ציור שלך או תמונה מבינה מלאכותית, והיא מחליפה את הציור מהקוד. זה המקום שבו נכנס בהמשך צינור הנכסים של הבינה המלאכותית.</p>
+    <code>src/config/themes.ts → image</code>
+  </div>
+</div></section>
+
+<section id="sound"><div class="wrap">
+  <h2>איך נוצר הסאונד</h2>
+  <p class="lead">גם כאן אין קבצי שמע. הדפדפן מכיל סינתסייזר מובנה, והקוד מנגן עליו בזמן אמת: מחולל צליל, מסנן, מעטפת עוצמה והד. כל נושא מקבל סולם ומהלך אקורדים משלו.</p>
+  <figure class="wide">
+    <svg viewBox="0 0 1000 230" role="img" aria-label="Sound chain: oscillator waveforms feed a filter, then a volume envelope, then splits to the speakers and to a generated hall reverb">
+      <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffc94a"/></marker></defs>
+      <g font-family="Rubik" font-size="15" text-anchor="middle" fill="#ece8ff">
+        <!-- RTL reading: start at right -->
+        <rect x="800" y="30" width="180" height="150" rx="16" fill="#221d48" stroke="#9b7bff"/>
+        <text x="890" y="56">מחולל צליל</text>
+        <g fill="none" stroke-width="2.5">
+          <path d="M822 82 q12 -18 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#5fe0c8"/>
+          <path d="M822 112 l12 -14 l24 28 l24 -28 l24 28 l24 -28 l24 28 l12 -14" stroke="#ffc94a"/>
+          <path d="M822 152 l36 -22 v22 l36 -22 v22 l36 -22 v22 l36 -22 v22" stroke="#ff5fa8"/>
+        </g>
+        <text x="890" y="172" font-size="12" fill="#a9a1d6">עגול · משולש · מסור</text>
+
+        <rect x="590" y="30" width="170" height="150" rx="16" fill="#221d48" stroke="#5fe0c8"/>
+        <text x="675" y="56">מסנן</text>
+        <path d="M610 90 H680 Q700 90 712 130 T740 160" fill="none" stroke="#5fe0c8" stroke-width="2.5"/>
+        <text x="675" y="172" font-size="12" fill="#a9a1d6">נפתח בהתקפה, ואז נסגר</text>
+
+        <rect x="380" y="30" width="170" height="150" rx="16" fill="#221d48" stroke="#ffc94a"/>
+        <text x="465" y="56">מעטפת עוצמה</text>
+        <path d="M400 150 L414 80 L436 104 H500 L530 150" fill="rgba(255,201,74,.15)" stroke="#ffc94a" stroke-width="2.5"/>
+        <text x="465" y="172" font-size="12" fill="#a9a1d6">כניסה · החזקה · דעיכה</text>
+
+        <rect x="170" y="10" width="170" height="80" rx="16" fill="#221d48" stroke="#ff5fa8"/>
+        <text x="255" y="42">הד של אולם</text>
+        <text x="255" y="66" font-size="12" fill="#a9a1d6">רעש שדועך 2.8 שניות</text>
+
+        <rect x="20" y="100" width="130" height="80" rx="16" fill="#15122e" stroke="#ece8ff"/>
+        <text x="85" y="134">מגביל</text><text x="85" y="158" font-size="12" fill="#a9a1d6">ואז לרמקולים</text>
+      </g>
+      <g stroke="#ffc94a" stroke-width="2.5" fill="none">
+        <path d="M798 105 H764" marker-end="url(#a4)"/><path d="M588 105 H554" marker-end="url(#a4)"/>
+        <path d="M378 120 H230 V140 H154" marker-end="url(#a4)"/>
+        <path d="M378 90 Q360 50 344 50" marker-end="url(#a4)"/>
+        <path d="M170 50 Q85 50 85 96" marker-end="url(#a4)"/>
+      </g>
+    </svg>
+    <figcaption>שרשרת אחת כזו לכל צליל. "כלי נגינה" הם בסך הכול מתכונים שונים של אותה שרשרת.</figcaption>
+  </figure>
+  <div class="rec" id="recipes"></div>
+  <div class="two" style="margin-top:28px">
+    <div class="card"><h3>לכל נושא צבע מוזיקלי משלו</h3><div id="modes"></div></div>
+    <div class="note" style="margin-top:0"><p><b>איפה זה בקוד:</b> כל הצלילים בקובץ אחד, וההגדרות של כל נושא (צליל בסיס, סולם, מהלך אקורדים) בקובץ הנושאים.</p><code>src/audio/Sfx.ts</code><br><code>src/config/themes.ts → sound</code><p style="margin-top:10px">יש גם עמוד פיתוח שמקליט את הסאונד לקובץ, כדי לבדוק בלי ללחוץ במשחק:</p><code>dev/sound.html</code></div>
+  </div>
+</div></section>
+
+<section id="moment"><div class="wrap">
+  <h2>רגע של מגה, שנייה אחרי שנייה</h2>
+  <p class="lead">מה קורה במסך ובאוזניים כשלוחצים על כפתור המגה. כל פס הוא אפקט אחד, וכל אפקט ניתן לכוונון בחלונית.</p>
+  <div class="tl">
+    <div id="tl"></div>
+    <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+    <div class="axis"><span></span><div class="marks" id="marks"></div></div>
+  </div>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <h2>מפת התיקייה</h2>
+  <p class="lead">איפה יושב כל דבר. הצבע ליד כל קובץ אומר באיזה כלי הוא משתמש.</p>
+  <div class="tree" id="tree"></div>
+  <div class="note"><p><b>הכלל הכי חשוב:</b> כמעט כל מספר שרואים בחלונית יושב בקובץ ההגדרות של האפקטים, וכל עולם (צבעים, סמלים, חלקיקים, סאונד) יושב בקובץ הנושאים. אפשר לשנות מראה ותחושה בלי לגעת בשום קוד אחר.</p></div>
+</div></section>
+
+<footer class="wrap">נבנה עם בינה מלאכותית כעוזרת קוד. דצמבר 2026.</footer>
+
+<script>
+{
+const C={gold:'#ffc94a',pink:'#ff5fa8',teal:'#5fe0c8',violet:'#9b7bff',mute:'#a9a1d6'};
+const tools=[
+ {n:'TypeScript',ab:'TS',c:C.violet,what:'שפת התכנות. כמו שפת הרשת הרגילה, רק שהיא בודקת טעויות עוד לפני שמריצים.',use:'כל הקוד של הפרויקט כתוב בה.',why:'תופסת באגים מוקדם.',where:'src/**/*.ts'},
+ {n:'PixiJS',ab:'Px',c:C.pink,what:'מנוע ציור דו־ממדי מהיר שמשתמש בכרטיס המסך.',use:'מצייר את הגלגלים, הסמלים, הרקע, החלקיקים והכותרות.',why:'הספרייה הנפוצה למשחקי סלוטים בדפדפן.',where:'src/view/  src/fx/'},
+ {n:'GSAP',ab:'GS',c:C.gold,what:'ספריית אנימציה: אומרים לה מאיפה לאן ובכמה זמן, והיא מזיזה בצורה חלקה.',use:'כל תזמון והאטה: נחיתת הכותרת, הקפיצה, הרעידה, המונה.',why:'עקומות האטה מקצועיות כמו בתוכנות אנימציה, ובחינם לגמרי.',where:'src/fx/Effects.ts  src/view/Reels.ts'},
+ {n:'Web Audio',ab:'WA',c:C.mute,what:'סינתסייזר שמובנה בכל דפדפן. לא צריך להתקין כלום.',use:'כל הסאונד והמוזיקה נוצרים ממנו בזמן אמת.',why:'אין קבצים להוריד או רישיונות, וכל נושא נשמע אחרת מאותו קוד.',where:'src/audio/Sfx.ts'},
+ {n:'lil-gui',ab:'gui',c:C.violet,what:'ספרייה קטנה שבונה חלונית מחוונים מתוך רשימת מספרים.',use:'החלונית בצד: נושאים, כפתורי ניסוי וכל המחוונים.',why:'מראה שהאפקטים בנויים כהגדרות שאפשר לכוונן.',where:'src/ui/gui.ts  src/ui/hints.ts'},
+ {n:'Vite',ab:'V',c:C.gold,what:'כלי שמריץ את הפרויקט בזמן פיתוח ואורז אותו לחבילה אחת לפרסום.',use:'מצב פיתוח מהיר, ובניית תיקיית החבילה שעולה לאתר.',why:'מהיר, בחינם, ומייצר אתר סטטי שאפשר להעלות לכל מקום.',where:'vite.config.ts  dist/'},
+ {n:'Vitest',ab:'Vt',c:C.teal,what:'כלי בדיקות: קוד קטן שבודק שקוד אחר עובד נכון.',use:'בודק את חשבון הזכיות: קווים, תשלומים, ג׳וקר, דרגות זכייה.',why:'כדי שתיקון אפקט לא ישבור בטעות את הלוגיקה.',where:'tests/math.test.ts'},
+ {n:'Fontsource',ab:'Aa',c:C.pink,what:'גופנים חינמיים שנארזים בתוך הפרויקט עצמו.',use:'גופן לכל נושא: מצרי, חללי וממתקים.',why:'עובד גם בלי אינטרנט ובלי שירות חיצוני.',where:'src/ui/fonts.ts'},
+ {n:'Node + npm',ab:'npm',c:C.teal,what:'הסביבה שמריצה את הכלים, ומנהל החבילות שמתקין אותם.',use:'התקנה והרצה של כל הכלים למעלה.',why:'הסטנדרט, ומופיע ברשימת הכישורים.',where:'package.json'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('cards').innerHTML=tools.map(t=>`<div class="card"><div class="top"><span class="dot" style="background:${t.c}">${esc(t.ab)}</span><h3 class="en">${esc(t.n)}</h3></div><p>${esc(t.what)}</p><div class="k">בשביל מה</div><p>${esc(t.use)}</p><div class="k">למה הוא</div><p>${esc(t.why)}</p><div class="k">איפה</div><code>${esc(t.where)}</code></div>`).join('');
+
+// gem built layer by layer
+const gem='M75 18 L112 38 L124 78 L104 116 L75 130 L46 116 L26 78 L38 38 Z';
+const layers=[
+ {b:'1. צללית',s:'צורה שטוחה בצבע אחד',g:`<path d="${gem}" fill="#c2185b"/>`},
+ {b:'2. מעבר צבע',s:'בהיר למעלה, כהה למטה',g:`<path d="${gem}" fill="url(#gg)"/>`},
+ {b:'3. פאות',s:'משטחים בגוונים שונים',g:`<path d="${gem}" fill="url(#gg)"/><path d="M75 18 L95 50 L75 60 L55 50Z" fill="#ffd0e6" opacity=".55"/><path d="M55 50 L75 60 L75 104 L38 78Z" fill="#000" opacity=".12"/><path d="M95 50 L112 78 L75 104 L75 60Z" fill="#000" opacity=".25"/>`},
+ {b:'4. קו מתאר וברק',s:'קו כהה וכתם אור',g:`<path d="${gem}" fill="url(#gg)" stroke="#5a0b2e" stroke-width="5" stroke-linejoin="round"/><path d="M75 18 L95 50 L75 60 L55 50Z" fill="#ffd0e6" opacity=".55"/><path d="M55 50 L75 60 L75 104 L38 78Z" fill="#000" opacity=".12"/><path d="M95 50 L112 78 L75 104 L75 60Z" fill="#000" opacity=".25"/><ellipse cx="58" cy="44" rx="12" ry="6" fill="#fff" opacity=".8" transform="rotate(-30 58 44)"/>`},
+ {b:'5. צל ואור שוליים',s:'הסמל "יושב" על המסך',g:`<path d="${gem}" fill="#000" opacity=".45" transform="translate(5,9)" filter="url(#bl)"/><path d="${gem}" fill="url(#gg)" stroke="#5a0b2e" stroke-width="5" stroke-linejoin="round"/><path d="M75 18 L95 50 L75 60 L55 50Z" fill="#ffd0e6" opacity=".55"/><path d="M55 50 L75 60 L75 104 L38 78Z" fill="#000" opacity=".12"/><path d="M95 50 L112 78 L75 104 L75 60Z" fill="#000" opacity=".25"/><path d="M38 40 L75 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><ellipse cx="58" cy="44" rx="12" ry="6" fill="#fff" opacity=".85" transform="rotate(-30 58 44)"/><path d="M104 26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#fff"/>`},
+];
+document.getElementById('gemsteps').innerHTML=layers.map((l,i)=>`<div class="step"><svg viewBox="0 0 150 150" role="img" aria-label="Gem symbol, build step ${i+1}"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8cc4"/><stop offset=".55" stop-color="#e0337f"/><stop offset="1" stop-color="#8e1048"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="150" height="150" rx="14" fill="#15122e"/>${l.g}</svg><b>${esc(l.b)}</b><span>${esc(l.s)}</span></div>`).join('');
+
+const rec=[
+ {n:'חצוצרות',c:C.gold,t:'שלושה מחוללי מסור, כל אחד מכוון טיפה אחרת, דרך מסנן שנפתח בבת אחת. זה ה"בלאאם" של הפאנפרה.'},
+ {n:'תופי טימפני',c:C.pink,t:'צליל עגול ונמוך שיורד קצת בגובה, ועוד פרץ רעש קצר בשביל המכה על העור.'},
+ {n:'פעמונים',c:C.teal,t:'שלושה צלילים עגולים ביחסים "לא נקיים" זה לזה. ככה נשמעת מתכת.'},
+ {n:'מקהלה',c:C.violet,t:'מחוללי מסור דרך שני מסננים צרים בתדרים של התנועה "אה" בקול אנושי.'},
+ {n:'מצלה',c:C.mute,t:'רעש לבן שמסננים ממנו רק את הגבוהים. בהפוך, כשהוא גדל ונקטע, זה "שאיבה" לפני המכה.'},
+ {n:'מטבעות',c:C.gold,t:'כמו פעמון, רק קצר מאוד ובגובה אקראי כל פעם, כדי שגשם מטבעות לא יישמע מכני.'},
+];
+document.getElementById('recipes').innerHTML=rec.map(r=>`<div class="card" style="border-top:4px solid ${r.c}"><h3>${esc(r.n)}</h3><p>${esc(r.t)}</p></div>`).join('');
+
+const modes=[
+ {th:'מצרים',c:C.gold,sc:[0,1,4,5,7,8,10],d:'סולם עם צעד חצי בהתחלה, שנשמע מזרחי'},
+ {th:'חלל',c:C.teal,sc:[0,2,4,6,7,9,11],d:'סולם עם צליל רביעי מוגבה, שנשמע חולמני'},
+ {th:'ממתקים',c:C.pink,sc:[0,2,4,5,7,9,11],d:'סולם מז׳ור רגיל, שמח וקופצני'},
+];
+document.getElementById('modes').innerHTML=modes.map(m=>`<div style="margin-top:12px"><b style="color:${m.c}">${esc(m.th)}</b> <span style="color:var(--mute);font-size:14px">${esc(m.d)}</span><svg viewBox="0 0 260 40" style="margin-top:6px;direction:ltr" role="img" aria-label="Piano keys of one octave with the scale notes lit">${Array.from({length:12},(_,i)=>{const on=m.sc.includes(i),black=[1,3,6,8,10].includes(i);return `<rect x="${i*21+4}" y="${black?4:10}" width="18" height="${black?24:28}" rx="4" fill="${on?m.c:(black?'#0c0a1c':'#2a2456')}" stroke="#3a3274"/>`}).join('')}</svg></div>`).join('');
+
+// mega win timeline (seconds)
+const T=11;
+const tl=[
+ {l:'סיבוב',c:C.violet,b:[[0,3.2]]},
+ {l:'מתח',c:C.pink,b:[[1.4,3.2]]},
+ {l:'הבזק ורעידה',c:'#fff',b:[[5.3,5.8],[7.9,8.3]]},
+ {l:'כותרת',c:C.gold,b:[[5.0,7.7],[7.7,12]]},
+ {l:'חלקיקים',c:C.teal,b:[[5.3,10]]},
+ {l:'מונה',c:C.gold,b:[[5.35,10.6]]},
+ {l:'פאנפרה',c:C.pink,b:[[5.3,6.6],[7.7,9.0]]},
+ {l:'מוזיקת רקע',c:C.violet,b:[[6.5,7.7],[9.0,10.8]]},
+ {l:'מקהלה',c:C.mute,b:[[8.9,10.8]]},
+];
+document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><span class="lab">${esc(r.l)}</span><div class="track">${r.b.map(([a,z])=>`<span class="bar" style="left:${a/T*100}%;width:${(Math.min(z,T)-a)/T*100}%;background:${r.c}"></span>`).join('')}</div></div>`).join('');
+document.getElementById('ticks').innerHTML=Array.from({length:T+1},(_,i)=>`<span>${i}</span>`).join('');
+const marks=[[0.1,'לחיצה'],[3.2,'נחיתה'],[5.0,'BIG WIN'],[7.7,'MEGA'],[10.6,'סכום סופי']];
+document.getElementById('marks').innerHTML=marks.map(([t,s])=>`<span class="mark" style="left:${Math.min(94,Math.max(5,t/T*100))}%">${esc(s)}</span>`).join('');
+
+// folder tree
+const tag=(n,c)=>`<span class="tag" style="background:${c}">${n}</span>`;
+const tree=[
+ ['win-moments-fx/',''],
+ ['├─ index.html','<i>  the page shell</i>'],
+ ['├─ src/',''],
+ ['│  ├─ main.ts',tag('TS',C.violet)+'<i>  starts everything, screen fitting</i>'],
+ ['│  ├─ game/math.ts',tag('TS',C.violet)+'<i>  paylines, paytable, win tiers</i>'],
+ ['│  ├─ config/themes.ts',tag('THEMES',C.gold)+'<i>  Egypt / Space / Candy: colours, symbols, sound</i>'],
+ ['│  ├─ fx/presets.ts',tag('SLIDERS',C.gold)+'<i>  every tunable number</i>'],
+ ['│  ├─ fx/Effects.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  shake, flash, shockwave, big win</i>'],
+ ['│  ├─ fx/Particles.ts',tag('Pixi',C.pink)+'<i>  pooled coins and sparks</i>'],
+ ['│  ├─ view/symbols.ts',tag('Pixi',C.pink)+'<i>  vector icons drawn in code</i>'],
+ ['│  ├─ view/Reels.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  spin, stop bounce, blur</i>'],
+ ['│  ├─ view/Background.ts, Hud.ts, Logo.ts',tag('Pixi',C.pink)],
+ ['│  ├─ audio/Sfx.ts',tag('Web Audio',C.mute)+'<i>  synth instruments + music</i>'],
+ ['│  └─ ui/gui.ts, hints.ts, gui.css',tag('lil-gui',C.violet)+'<i>  the panel, icons, hints</i>'],
+ ['├─ tests/math.test.ts',tag('Vitest',C.teal)],
+ ['├─ dev/sheet.html, sound.html','<i>  symbol sheet + sound recorder</i>'],
+ ['└─ docs/','<i>  spec, guide, this page</i>'],
+];
+document.getElementById('tree').innerHTML=tree.map(([a,b])=>`<b>${esc(a)}</b> ${b}`).join('\n');
+}
+</script>
+</body>
+</html>
