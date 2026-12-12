@@ -1,0 +1,61 @@
+# Win Moments FX
+
+A small slot machine built to show win moments: reel stops, anticipation,
+small wins, big and mega wins, in three themes. Every number that shapes an
+effect can be changed live from the side panel.
+
+A slot-game effects showcase.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # static site in dist/, ready for itch.io or GitHub Pages
+npm test         # slot math tests
+```
+
+Space or the SPIN button spins. Tap during a big win to skip it.
+
+`npm run dev` also serves `/dev/sheet.html`: every procedural symbol of every
+theme on one page, handy when tuning the icon painters.
+
+## Stack
+
+- TypeScript
+- PixiJS v8 for rendering
+- GSAP for timing and easing
+- lil-gui for the live tuning panel (restyled, docked on desktop, a drawer on phones)
+- Fontsource for the display fonts (Cinzel, Russo One, Lilita One, Fredoka), bundled, no CDN
+- Vite and Vitest
+
+## Where things live
+
+| Path | What it holds |
+| --- | --- |
+| `src/game/math.ts` | Paylines, paytable, win evaluation, win tiers, demo outcomes. No rendering. |
+| `src/config/themes.ts` | Palettes, fonts, frame and HUD materials, symbols and particle styles per theme. Add `image` to a symbol to replace its procedural icon with real art. |
+| `src/fx/presets.ts` | Every effect number in one object. Themes override it. |
+| `src/fx/Effects.ts` | Win lines, pulse, flash, shake, big and mega win. |
+| `src/fx/Particles.ts` | Pooled particle system, capped at 300 for phones. |
+| `src/view/Reels.ts` | Reels: spin, motion blur, bounce stop, anticipation glow, themed frame and marquee lights. |
+| `src/view/symbols.ts` | Procedural icon painters (scarab, rocket, cupcake, cut gems, jellies...) with a shared material: shadow, outline, gradient body, gloss, rim light. |
+| `src/view/textures.ts` | Bakes symbols (plates and badges for WILD / BONUS) and particle textures. |
+| `src/view/Background.ts` | Themed scenes with ambient motion: desert sunset, nebula, candy sky. |
+| `src/view/Hud.ts`, `src/view/Logo.ts` | Control bar (balance, win, bet, lines, SPIN button) and logo plaque. |
+| `src/view/paint.ts` | Colour helpers, gradients and soft procedural textures (glows, rays, rings). |
+| `src/ui/gui.ts`, `src/ui/gui.css` | The tuning panel and its skin. |
+
+## Status
+
+All art is procedural (Pixi Graphics and gradients, no image files) and stands in for the final art. Next: hand-drawn reference
+symbols, the AI asset pipeline, explode-and-drop, symbol expand and the
+bonus transition.
+
+## Note on headless screenshots
+
+Headless Chrome with SwiftShader sometimes leaves part of a WebGL canvas
+undrawn next to a fixed overlay (a blank strip under the side panel). It
+reproduces with a bare WebGL page and no app code, and the canvas pixels
+read back correctly, so it is a capture artefact, not a layout bug. The
+panel is now docked full height on wide screens, so the strip no longer shows.
