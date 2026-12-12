@@ -5,6 +5,7 @@ import type { Effects } from '../fx/Effects';
 import type { FxParams } from '../fx/presets';
 import type { DemoOutcome } from '../game/math';
 import './gui.css';
+import { attachHints } from './hints';
 
 /** Width of the docked panel on wide screens; main.ts keeps the game clear of it. */
 export const GUI_WIDTH = 280;
@@ -91,6 +92,8 @@ export function buildGui(o: GuiOptions) {
   big.add(fx, 'raySpeed', 0.05, 1, 0.05).name('Ray speed');
   big.add(fx, 'rayGlow', 0, 1, 0.05).name('Ray glow');
   big.add(fx, 'titleShine', 0, 2, 0.1).name('Title shine');
+
+  attachHints(gui.domElement, gui.controllersRecursive());
 
   [reels, ant, small, big, g].forEach((f) => f.close());
   // On phones the panel starts closed so the game is fully visible.

@@ -1,0 +1,40 @@
+<!doctype html><html><body><script type="module">
+import { sfx, MODES } from '../src/audio/Sfx.ts';
+import { THEMES } from '../src/config/themes.ts';
+window.renderWin = async (themeId, mega) => {
+  const theme = THEMES.find((t) => t.id === themeId);
+  const ctx = new OfflineAudioContext(2, 44100 * 14, 44100);
+  sfx.attachOffline(ctx); sfx.volume = 0.8; sfx.sound = theme.sound;
+  const at = (t, f) => { sfx.offset = t; f(); };
+  at(0, () => sfx.click());
+  at(0.05, () => sfx.spinStart());
+  for (let i = 0; i < 4; i++) at(0.8 + i * 0.15, () => sfx.reelStop(i));
+  at(1.4, () => sfx.anticipation(true, 1.5));
+  at(3.2, () => sfx.anticipation(false));
+  at(3.2, () => sfx.reelStop(4));
+  at(3.9, () => sfx.smallWin());
+  const dur = mega ? 7 : 5;
+  at(5.0, () => sfx.bigWinSlam(mega, mega ? dur * 0.38 : dur));
+  for (let i = 0; i < 12; i++) at(5.0 + 0.1 + i * (dur * 0.75 / 12), () => sfx.tick(i / 12));
+  for (let i = 0; i < 6; i++) at(5.0 + i * dur * 0.7 / 6, () => sfx.coins(3, 0.6));
+  if (mega) at(5.0 + dur * 0.38, () => sfx.megaUpgrade(dur * 0.62));
+  at(5.0 + 0.35 + dur * 0.75, () => sfx.counterEnd());
+  at(5.0 + dur, () => sfx.stopMusic());
+  const buf = await ctx.startRendering();
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  let peak = 0, sum = 0, nan = 0;
+  for (let i = 0; i < L.length; i++) { const v = L[i]; if (Number.isNaN(v)) nan++; peak = Math.max(peak, Math.abs(v)); sum += v * v; }
+  // 16-bit wav
+  const n = L.length, data = new DataView(new ArrayBuffer(44 + n * 4));
+  const w = (o, s) => [...s].forEach((c, i) => data.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); data.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt ');
+  data.setUint32(16, 16, true); data.setUint16(20, 1, true); data.setUint16(22, 2, true);
+  data.setUint32(24, 44100, true); data.setUint32(28, 44100 * 4, true); data.setUint16(32, 4, true); data.setUint16(34, 16, true);
+  w(36, 'data'); data.setUint32(40, n * 4, true);
+  for (let i = 0; i < n; i++) { data.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i])) * 32767, true); data.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i])) * 32767, true); }
+  const bytes = new Uint8Array(data.buffer); let bin = '';
+  for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  return { peak, rms: Math.sqrt(sum / n), nan, b64: btoa(bin) };
+};
+window.ready = true;
+</script></body></html>

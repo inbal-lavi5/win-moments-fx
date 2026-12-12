@@ -493,8 +493,8 @@ export class Effects {
       land.fromTo(t.view.scale, { x: 2.6, y: 2.6 }, { x: 1, y: 1, duration: 0.32, ease: 'power3.in' }, 0)
         .fromTo(t.view, { alpha: 0 }, { alpha: 1, duration: 0.2 }, 0)
         .call(() => {
-          if (text === 'MEGA WIN') sfx.megaUpgrade();
-          else sfx.bigWinSlam(mega);
+          if (text === 'MEGA WIN') sfx.megaUpgrade(duration * 0.62);
+          else sfx.bigWinSlam(mega, mega ? duration * 0.38 : duration);
           this.flash(0xffffff, fx.flashAlpha);
           this.shake(fx.shakeIntensity * (mega ? 1.4 : 1), fx.shakeDuration);
           this.shockwave(layer, cx, cy - 40, glowCol, 1);
@@ -574,6 +574,7 @@ export class Effects {
       };
     });
     this.skip = null;
+    sfx.stopMusic();
 
     // Exit: title lifts away, counter drops, everything fades
     waves.kill();

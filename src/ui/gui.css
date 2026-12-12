@@ -172,3 +172,30 @@
     font-size: 13px;
   }
 }
+
+/* Slider icons + hint box (src/ui/hints.ts) */
+.lil-gui.wm .lil-controller > .lil-name { display: flex; align-items: center; gap: 6px; }
+.lil-gui.wm .wm-ico { flex: none; color: var(--accent); opacity: 0.9; }
+.lil-gui.wm .lil-controller:hover .wm-ico { color: #fff; opacity: 1; }
+.lil-gui.wm .wm-actions .wm-ico { display: none; }
+.lil-gui.wm .wm-hint {
+  position: sticky;
+  bottom: 0;
+  margin: 10px 10px 0;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #d9d2ff;
+  background: rgba(13, 11, 30, 0.94);
+  border: 1px solid rgba(255, 201, 74, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45);
+  font-family: 'Fredoka', system-ui, sans-serif;
+  text-align: right;
+}
+.lil-gui.wm .wm-hint b { color: #fff; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.lil-gui.wm .wm-hint .wm-ico { width: 22px; height: 22px; margin-top: 2px; }
+.lil-gui.wm .wm-hint:not(.on) { color: #8f86c0; font-style: italic; }
