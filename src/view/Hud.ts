@@ -136,7 +136,7 @@ export class Hud {
 
   private paintBar() {
     const { w, h, portrait } = this.layoutState;
-    const bh = portrait ? BAR_PORTRAIT : 96;
+    const bh = portrait ? BAR_PORTRAIT : 108;
     const { bar, edge } = this.barColors;
     this.bar.clear()
       .rect(-3000, h - bh, w + 6000, bh + 3000).fill(vertical([[0, lighten(bar, 0.08), 0.94], [0.12, bar, 0.96], [1, shade(bar, 0.5), 1]]))
@@ -154,8 +154,10 @@ export class Hud {
     const panels = [this.balance, this.win, this.bet, this.lines];
     if (!portrait) {
       this.base = 1;
-      const cy = h - 48;
-      this.spin.position.set(w / 2, h - 62);
+      // the whole button (ring + shadow) must sit inside the design height,
+      // or it is cut off when the window is limited by its height
+      const cy = h - 54;
+      this.spin.position.set(w / 2, h - 80);
       [-370, -180, 180, 370].forEach((dx, i) => {
         panels[i].view.position.set(w / 2 + dx, cy);
         panels[i].view.scale.set(1);
