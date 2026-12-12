@@ -52,6 +52,13 @@ async function boot() {
   const hud = new Hud(theme, () => play());
   game.addChild(hud.view);
   root.addChild(effects.overlay, particles.view, effects.flashLayer);
+  // Effect layers are pure decoration above the HUD. The stage is interactive (tap to skip),
+  // and Pixi passes that mode down to children, so without this the full-screen flash
+  // rectangle would swallow every tap meant for the spin button.
+  for (const layer of [effects.overlay, particles.view, effects.flashLayer]) {
+    layer.eventMode = 'none';
+    layer.interactiveChildren = false;
+  }
   hud.setBalance(balance);
 
   app.ticker.add((t) => {
@@ -96,7 +103,9 @@ async function boot() {
   function fit() {
     // Pixi's own resizeTo waits a frame; resize now so we read the new size.
     app.resize();
-    const sw = app.screen.width, sh = app.screen.height;
+    const sw = app.screen.width;
+    // Some embeds report a taller window than is actually visible: trust the smaller of the two.
+    const sh = Math.min(app.screen.height, window.visualViewport?.height ?? Infinity);
     const portrait = sh > sw;
     const panel = !portrait && sw >= 900 ? GUI_WIDTH : 0;
     const w = sw - panel;
@@ -109,7 +118,9 @@ async function boot() {
       background.rebuild(design.w, design.h);
       layout();
     }
-    const s = Math.min(w / design.w, sh / design.h);
+    // keep a small margin so the machine never touches (or slips past) the frame's edges
+    const margin = portrait ? 1 : 0.97;
+    const s = Math.min(w / design.w, sh / design.h) * margin;
     root.scale.set(s);
     root.position.set((w - design.w * s) / 2, (sh - design.h * s) / 2);
   }
@@ -127,6 +138,7 @@ async function boot() {
   };
   window.addEventListener('resize', queueFit);
   window.addEventListener('orientationchange', queueFit);
+  window.visualViewport?.addEventListener('resize', queueFit);
   new ResizeObserver(queueFit).observe(document.getElementById('app')!);
 
   // ---------- game loop ----------
