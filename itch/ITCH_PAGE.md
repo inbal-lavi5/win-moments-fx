@@ -6,6 +6,9 @@
 | --- | --- |
 | `ITCH_PAGE.md` | הקובץ הזה: שלבים, טקסטים להעתקה וטבלת הגדרות |
 | `cover.png` | תמונת השער, 630 על 500 |
+| `banner.png` | באנר בראש העמוד, 960 על 300 |
+| `background.png` | רקע לכל העמוד, 1920 על 1080 |
+| `embed-bg.png` | רקע מאחורי חלון המשחק, 1280 על 720 |
 | `screenshots/` | תמונות המסך לעמוד |
 | `win-moments-fx-web.zip` | הקובץ להעלאה. לא נשמר בגיט, נבנה מחדש מתוך הפקודה למטה |
 
@@ -45,6 +48,10 @@ npm run build
    `Draft`
    לבדוק שהמשחק רץ, ואז לשנות ל
    `Public`
+9. עיצוב העמוד: בעמוד הפרויקט ללחוץ על
+   `Edit theme`
+   ולמלא לפי הטבלה בפרק "עיצוב העמוד" למטה. ללחוץ
+   `Save`
 
 ---
 
@@ -120,3 +127,28 @@ slot, slot-machine, vfx, particles, pixijs, webgl, html5, tech-demo, game-feel, 
 | --- | --- |
 | `cover.png` | Cover image |
 | `screenshots/*.png` | Screenshots (upload all six) |
+| `banner.png`, `background.png`, `embed-bg.png` | Theme editor, see the next section |
+
+## עיצוב העמוד
+
+בעמוד הפרויקט באיץ׳ ללחוץ על
+`Edit theme`
+ולמלא כך. הצבעים זהים לדפי ההסבר של הפרויקט, ולשני הפרויקטים יש אותם ערכים.
+
+| שדה | מה לבחור |
+| --- | --- |
+| `BG` | `#120f27` |
+| `BG 2` | `#1a1638` |
+| `Text` | `#ece8ff` |
+| `Link` | `#ffc94a` |
+| `Font` | אם יש ברשימה גופן מעוגל כמו `Nunito`, לבחור בו. אחרת להשאיר `Lato` |
+| `Size` | `Large` |
+| `Screenshots` | `Auto` |
+| `Banner` | להעלות `banner.png` |
+| `Background` | להעלות `background.png`. ואז ב־`More options`: `Repeat: No`, `Align: Center`, לסמן `Fixed` |
+| `Embed BG` | להעלות `embed-bg.png` |
+
+כל התמונות נוצרו מקוד הציור של המשחק עצמו, דרך העמוד
+`tools/art.html`
+כך שהן באותו סגנון בדיוק כמו המשחק.
+

@@ -24,7 +24,8 @@ export function measure(screenW: number, screenH: number, o: FitOptions) {
   const w = screenW - panel;
   const design: DesignSize = portrait
     ? { w: o.portraitW, h: Math.round(Math.min(1900, Math.max(1200, (o.portraitW * screenH) / screenW))), portrait }
-    : { w: o.designW, h: o.designH, portrait };
+    : // landscape: a screen taller than 16:9 (e.g. fullscreen next to the panel) gets a taller canvas, so no empty band
+      { w: o.designW, h: Math.round(Math.min(o.designH * 1.25, Math.max(o.designH, (o.designW * screenH) / w))), portrait };
   // keep a small margin so the machine never touches (or slips past) the frame's edges
   const margin = portrait ? 1 : 0.97;
   const scale = Math.min(w / design.w, screenH / design.h) * margin;

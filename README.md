@@ -60,14 +60,14 @@ A visual map of every file, with what it does and why it exists, is in
 | `src/audio/theory.ts`, `src/audio/kits/` | Scales and note maths; one instrument kit per theme (oud and darbuka, lasers and synths, marimba and pops). |
 | `src/ui/` | The tuning panel, its skin, slider icons and hints, fonts. |
 | `tests/` | Win maths and screen-fit tests. |
-| `tools/` | Dev-only pages: symbol sheet, offline sound recorder. Not shipped. |
+| `tools/` | Dev-only pages: symbol sheet, offline sound recorder, itch.io art renderer. Not shipped. |
 | `docs/PROCESS.md` | Process log (Hebrew), with before/after images in `docs/process/`. |
 | `docs/GUIDE.html` | Visual learning guide with live code lessons and a sound lab. |
 | `docs/FILES.html` | Visual map of every file. |
 | `docs/RESEARCH.md` | Visual research, inspiration and spec. |
 | `docs/theme.css` | Shared look for the two HTML pages. |
 | `docs/media/` | Sound previews and pinned libraries used by the guide. |
-| `itch/` | itch.io page texts, cover and screenshots. |
+| `itch/` | itch.io page kit: texts, cover, banner, backgrounds, screenshots. |
 
 ## Status
 

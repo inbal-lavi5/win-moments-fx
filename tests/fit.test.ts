@@ -25,4 +25,12 @@ describe('measure', () => {
     expect(m.x + 1280 * m.scale).toBeLessThanOrEqual(800);
     expect(m.x).toBeGreaterThan(0);
   });
+
+  it('fills a tall fullscreen landscape window instead of leaving an empty band', () => {
+    const m = measure(1905, 1079, o);
+    expect(m.design.portrait).toBe(false);
+    expect(m.design.h).toBeGreaterThan(720);
+    expect(m.y + m.design.h * m.scale).toBeLessThanOrEqual(1079);
+    expect(1079 - m.design.h * m.scale).toBeLessThan(60);
+  });
 });

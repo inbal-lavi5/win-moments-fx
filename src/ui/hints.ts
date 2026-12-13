@@ -101,7 +101,13 @@ export function attachHints(root: HTMLElement, controllers: Controller[]) {
       box.innerHTML = `${iconSvg(h.icon)}<span><b>${c.$name.textContent}</b><br>${h.he}</span>`;
       box.classList.add('on');
     };
+    // back to the idle line as soon as nothing is hovered, so an old hint never lingers
+    const hide = () => {
+      box.textContent = idle;
+      box.classList.remove('on');
+    };
     c.domElement.addEventListener('pointerenter', show);
     c.domElement.addEventListener('pointerdown', show);
+    c.domElement.addEventListener('pointerleave', hide);
   }
 }

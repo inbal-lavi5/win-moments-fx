@@ -81,9 +81,11 @@ async function boot() {
   function layout() {
     const { w, h, portrait } = design;
     if (!portrait) {
+      // extra height on tall landscape screens is shared evenly above and below the machine
+      const lift = (h - DESIGN_H) / 2;
       reels.view.scale.set(1);
-      reels.view.position.set((w - reels.width) / 2, 84);
-      logo.view.position.set(w / 2, 36);
+      reels.view.position.set((w - reels.width) / 2, 84 + lift);
+      logo.view.position.set(w / 2, 36 + lift);
       logo.view.scale.set(1);
     } else {
       // reels in the middle of the space between logo and control bar
