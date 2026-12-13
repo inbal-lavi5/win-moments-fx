@@ -365,3 +365,4 @@
 ![אחרי](process/step16_mobile_after.png)
 
 שמירה בגיט:
+`17c100a`
