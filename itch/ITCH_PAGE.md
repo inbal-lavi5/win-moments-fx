@@ -59,7 +59,7 @@ slot, slot-machine, vfx, particles, pixijs, webgl, html5, tech-demo, game-feel, 
 | Classification | Games |
 | Release status | Prototype |
 | Pricing | No payments |
-| Uploads | `win-moments-fx-web.zip`, tick "This file will be played in the browser" |
+| Uploads | `win-moments-fx-web.zip` (zip the contents of `dist/` after `npm run build`), tick "This file will be played in the browser" |
 | Viewport dimensions | 1280 × 720 |
 | Frame options | Mobile friendly (orientation: Default), Fullscreen button |
 | Genre | Other |

@@ -2,3 +2,4 @@ node_modules
 dist
 # reference screenshots of other studios' games: keep local, never publish
 docs/moodboard/
+itch/*.zip
