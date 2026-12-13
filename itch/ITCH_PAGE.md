@@ -1,6 +1,54 @@
 # itch.io page: Win Moments FX
 
-Copy each block into the matching field on itch.io.
+## מה יש בתיקייה הזאת
+
+| קובץ | מה הוא |
+| --- | --- |
+| `ITCH_PAGE.md` | הקובץ הזה: שלבים, טקסטים להעתקה וטבלת הגדרות |
+| `cover.png` | תמונת השער, 630 על 500 |
+| `screenshots/` | תמונות המסך לעמוד |
+| `win-moments-fx-web.zip` | הקובץ להעלאה. לא נשמר בגיט, נבנה מחדש מתוך הפקודה למטה |
+
+בניית הקובץ להעלאה מחדש:
+
+```
+npm run build
+```
+
+ואז לכווץ את התוכן של תיקיית
+`dist`
+כך שעמוד הפתיחה נמצא בשורש הקובץ המכווץ.
+
+## שלבים
+
+1. להתחבר לאיץ׳ וללחוץ על
+   `Upload new project`
+2. להעתיק את השם, המשפט הקצר והתיאור מהסעיפים למטה.
+3. בסוג הפרויקט לבחור
+   `HTML`
+4. להעלות את
+   `win-moments-fx-web.zip`
+   ולסמן
+   `This file will be played in the browser`
+5. בגודל החלון לכתוב
+   `1280 × 720`
+   ולסמן
+   `Mobile friendly`
+   וגם
+   `Fullscreen button`
+6. להעלות את
+   `cover.png`
+   כתמונת שער, ואת כל התמונות מתיקיית
+   `screenshots`
+7. להוסיף תגיות ולמלא את השאלה על בינה מלאכותית לפי הטבלה למטה.
+8. לשמור כטיוטה
+   `Draft`
+   לבדוק שהמשחק רץ, ואז לשנות ל
+   `Public`
+
+---
+
+Copy each block below into the matching field on itch.io.
 
 ## Title
 
@@ -70,5 +118,5 @@ slot, slot-machine, vfx, particles, pixijs, webgl, html5, tech-demo, game-feel, 
 
 | File | Where |
 | --- | --- |
-| `cover_630x500.png` | Cover image |
-| `1_egypt_mega.png` … `6_tuning_panel.png` | Screenshots (upload all six) |
+| `cover.png` | Cover image |
+| `screenshots/*.png` | Screenshots (upload all six) |
