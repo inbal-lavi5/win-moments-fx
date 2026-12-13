@@ -139,7 +139,6 @@ export class Reels {
       win.addChild(r.view);
       this.reels.push(r);
     }
-    this.shadow.filters = [new BlurFilter({ strength: 18, quality: 4 })];
     this.glowSoft.filters = [new BlurFilter({ strength: 10, quality: 3 })];
     this.glowColumn.anchor.set(0.5);
     this.glow.addChild(this.glowColumn, this.glowSoft, this.glowCore);
@@ -158,7 +157,12 @@ export class Reels {
     const lightWindow = luminance(iMid) > 0.6;
 
     // drop shadow under the whole cabinet
-    this.shadow.clear().roundRect(-F + 6, -F + 18, W + F * 2 - 12, H + F * 2, 34).fill({ color: 0x000000, alpha: lightWindow ? 0.35 : 0.7 });
+    // soft edge made of stacked rings, no blur filter: cached blurred layers came out cut in half on some phones
+    const sa = (lightWindow ? 0.35 : 0.7) / 8;
+    this.shadow.clear();
+    for (let i = 0; i < 8; i++) {
+      this.shadow.roundRect(-F + 6 - i * 3, -F + 18 - i * 2, W + F * 2 - 12 + i * 6, H + F * 2 + i * 4, 34 + i * 3).fill({ color: 0x000000, alpha: sa });
+    }
 
     // metal body with banded "machined" gradient and a bevel highlight
     const f = this.frameBack.clear();
@@ -195,14 +199,12 @@ export class Reels {
     const sh = new Graphics()
       .rect(0, 0, W, 54).fill(vertical([[0, ink, lightWindow ? 0.35 : 0.7], [1, ink, 0]]))
       .rect(0, H - 54, W, 54).fill(vertical([[0, ink, 0], [1, ink, lightWindow ? 0.35 : 0.7]]));
-    const inner = new Graphics().roundRect(0, 0, W, H, 10).stroke({ width: 14, color: ink, alpha: lightWindow ? 0.3 : 0.65, alignment: 1 });
-    inner.filters = [new BlurFilter({ strength: 6 })];
+    // inner shadow: widening strokes with low alpha fade towards the centre (no filter, see the drop shadow)
+    const inner = new Graphics();
+    const ia = (lightWindow ? 0.3 : 0.65) / 5;
+    for (let i = 1; i <= 5; i++) inner.roundRect(0, 0, W, H, 10).stroke({ width: i * 4, color: ink, alpha: ia, alignment: 1 });
     const glass = new Graphics().roundRect(0, 0, W, H * 0.45, 10).fill(vertical([[0, 0xffffff, lightWindow ? 0.18 : 0.07], [1, 0xffffff, 0]]));
     this.shading.addChild(sh, inner, glass);
-    // static layers with filters are rendered once, not every frame
-    inner.cacheAsTexture(true);
-    this.shadow.cacheAsTexture(false);
-    this.shadow.cacheAsTexture(true);
 
     // front lip over the window edge, hides the inner shadow spill
     const fr = this.frameFront.clear();

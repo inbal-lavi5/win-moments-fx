@@ -97,7 +97,12 @@ export function buildGui(o: GuiOptions) {
 
   [reels, ant, small, big, g].forEach((f) => f.close());
   // On phones the panel starts closed so the game is fully visible.
-  if (window.innerWidth < 900 || window.innerHeight > window.innerWidth) gui.close();
+  if (window.innerWidth < 900 || window.innerHeight > window.innerWidth) {
+    gui.close();
+    // tell the player the closed button opens the effects panel, until they open it once
+    gui.domElement.classList.add('wm-nudge');
+    gui.onOpenClose((g) => { if (g === gui && !gui._closed) gui.domElement.classList.remove('wm-nudge'); });
+  }
 
   return {
     refresh: (themeId?: string) => {

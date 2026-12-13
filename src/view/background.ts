@@ -176,7 +176,8 @@ export class Background {
     this.view.addChild(dunes);
     this.shafts(5, w / 2, 0xffc890, 0.12);
     // temple pillars framing the scene
-    for (const x of [-10, w + 10]) this.pillar(x, h, x < 0 ? 1 : -1);
+    // (only on wide screens: on a phone the narrow strip of column and its gold bands looked out of place)
+    if (w > h) for (const x of [-10, w + 10]) this.pillar(x, h, x < 0 ? 1 : -1);
     this.motes(40, softDot(0.3), [0xffd27a, 0xffe8b0], [3, 7], 0.7, 18);
     this.vignette(0x000000, 0.8);
   }
