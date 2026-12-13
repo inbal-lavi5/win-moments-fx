@@ -183,7 +183,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 </header>
 
 <nav aria-label="ניווט"><div class="wrap">
-  <a href="#start" class="go">התחילי כאן: שיעורים חיים</a><a href="#learn">עוד שיעורי קוד</a><a href="#lab">מעבדת סאונד</a><a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#files">מפת התיקייה</a>
+  <a href="#start" class="go">התחילי כאן: שיעורים חיים</a><a href="#learn">עוד שיעורי קוד</a><a href="#lab">מעבדת סאונד</a><a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#extend">איך מוסיפים</a><a href="#files">מפת התיקייה</a>
 </div></nav>
 
 <section id="start" class="startband"><div class="wrap">
@@ -220,7 +220,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
         <div class="explain" id="titleexplain"></div>
       </div>
       <div>
-        <div class="fname">src/fx/Effects.ts → showTitle()</div>
+        <div class="fname">src/fx/bigWin.ts → showTitle()</div>
         <pre class="code" id="titlecode"></pre>
       </div>
     </div>
@@ -378,7 +378,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   <div class="rec" id="recipes"></div>
   <div class="two" style="margin-top:28px">
     <div class="card"><h3>לכל נושא צבע מוזיקלי משלו</h3><div id="modes"></div></div>
-    <div class="note" style="margin-top:0"><p><b>איפה זה בקוד:</b> כל הצלילים בקובץ אחד, וההגדרות של כל נושא (צליל בסיס, סולם, מהלך אקורדים) בקובץ הנושאים.</p><code>src/audio/Sfx.ts</code><br><code>src/config/themes.ts → sound</code><p style="margin-top:10px">יש גם עמוד פיתוח שמקליט את הסאונד לקובץ, כדי לבדוק בלי ללחוץ במשחק:</p><code>dev/sound.html</code></div>
+    <div class="note" style="margin-top:0"><p><b>איפה זה בקוד:</b> המנוע והצלילים המשותפים בקובץ אחד, הכלים של כל נושא בקובץ משלו, וההגדרות של כל נושא (צליל בסיס, סולם, מהלך אקורדים) בקובץ הנושאים.</p><code>src/audio/Sfx.ts</code><br><code>src/audio/kits/egypt.ts, space.ts, candy.ts</code><br><code>src/config/themes.ts → sound</code><p style="margin-top:10px">יש גם עמוד פיתוח שמקליט את הסאונד לקובץ, כדי לבדוק בלי ללחוץ במשחק:</p><code>dev/sound.html</code></div>
   </div>
 </div></section>
 
@@ -391,6 +391,34 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
     <div id="tl"></div>
     <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
     <div class="axis"><span></span><div class="marks" id="marks"></div></div>
+  </div>
+</div></section>
+
+<section id="extend"><div class="wrap">
+  <h2>איך מוסיפים נושא או אפקט</h2>
+  <p class="lead">שני מתכונים. נושא חדש הוא כמעט רק הגדרות. אפקט חדש הוא קובץ קטן אחד ועוד שלוש שורות חיבור.</p>
+  <div class="grid">
+    <div class="card" style="border-top:4px solid var(--gold)"><h3>נושא חדש</h3>
+      <ol style="margin:8px 0 0;padding-inline-start:20px">
+        <li>מעתיקים נושא קיים בקובץ הנושאים ונותנים לו מזהה ושם.</li>
+        <li>משנים פלטה, סמלים, צורות חלקיקים, צבעי כותרת וגופן.</li>
+        <li>בוחרים תו בסיס, סולם ומהלך אקורדים לצליל.</li>
+        <li>אפשר לשנות כל מחוון רק בנושא הזה, למשל רעידה חזקה יותר.</li>
+        <li>רקע משלו מציירים בקובץ הרקע. בלי זה הוא מקבל רקע כללי מהפלטה.</li>
+        <li>ערכת כלים משלו: קובץ חדש בתיקיית הערכות, בהעתקה של ערכה קיימת.</li>
+      </ol>
+      <p style="margin-top:10px"><code>src/config/themes.ts</code><br><code>src/view/Background.ts</code><br><code>src/audio/kits/</code></p></div>
+    <div class="card" style="border-top:4px solid var(--pink)"><h3>אפקט חדש</h3>
+      <ol style="margin:8px 0 0;padding-inline-start:20px">
+        <li>קובץ חדש בתיקיית האפקטים, בהעתקה של רגע דומה. כל רגע מקבל את אבני הבניין: רעידה, הבזק, החשכה, גל הדף.</li>
+        <li>המספרים שלו נכנסים לרשימת ההגדרות.</li>
+        <li>שורה אחת בחלונית נותנת לו מחוון.</li>
+        <li>מפעילים אותו ברגע הנכון בסיבוב, בקובץ הפתיחה.</li>
+      </ol>
+      <p style="margin-top:10px"><code>src/fx/myEffect.ts</code><br><code>src/fx/presets.ts</code><br><code>src/ui/gui.ts</code><br><code>src/main.ts</code></p></div>
+    <div class="card" style="border-top:4px solid var(--teal)"><h3>חלקיק או צליל חדש</h3>
+      <p>צורת חלקיק חדשה מציירים בקובץ המרקמים ומוסיפים את שמה לרשימת החלקיקים של הנושא. צליל חדש הוא פונקציה במנוע הסאונד או בערכה של הנושא.</p>
+      <p><code>src/view/textures.ts</code><br><code>src/audio/Sfx.ts</code></p></div>
   </div>
 </div></section>
 
@@ -508,7 +536,7 @@ out[id] = img ? await Assets.load(img)       // real art if given
   eff:'ציור וקטורי מורכב הוא יקר, אז עושים אותו רק פעם אחת בטעינה. בזמן הסיבוב כרטיס המסך רק מעתיק תמונות מוכנות, וזה מהיר מאוד גם בטלפון.',
   try:'בשורה 2, הפכי את המספר הראשון לחיובי. האור יעבור לצד ימין בכל היהלומים.|src/view/symbols.ts'},
  {tool:'GSAP',c:C.gold,title:'נחיתת הכותרת: תזמון כמו בתוכנת אנימציה',
-  file:'src/fx/Effects.ts',
+  file:'src/fx/bigWin.ts',
   code:`const land = gsap.timeline();
 land.fromTo(t.view.scale, { x: 2.6, y: 2.6 },
             { x: 1, y: 1, duration: 0.32, ease: 'power3.in' }, 0)
@@ -940,20 +968,23 @@ const tree=[
  ['win-moments-fx/',''],
  ['├─ index.html','<i>  the page shell</i>'],
  ['├─ src/',''],
- ['│  ├─ main.ts',tag('TS',C.violet)+'<i>  starts everything, screen fitting</i>'],
+ ['│  ├─ main.ts',tag('TS',C.violet)+'<i>  starts everything, game loop</i>'],
+ ['│  ├─ layout/fit.ts',tag('TS',C.violet)+'<i>  screen fitting, phone and resize</i>'],
  ['│  ├─ game/math.ts',tag('TS',C.violet)+'<i>  paylines, paytable, win tiers</i>'],
  ['│  ├─ config/themes.ts',tag('THEMES',C.gold)+'<i>  Egypt / Space / Candy: colours, symbols, sound</i>'],
  ['│  ├─ fx/presets.ts',tag('SLIDERS',C.gold)+'<i>  every tunable number</i>'],
- ['│  ├─ fx/Effects.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  shake, flash, shockwave, big win</i>'],
- ['│  ├─ fx/Particles.ts',tag('Pixi',C.pink)+'<i>  pooled coins and sparks</i>'],
+ ['│  ├─ fx/Effects.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  building blocks: shake, flash, dim, shockwave</i>'],
+ ['│  ├─ fx/smallWin.ts, bigWin.ts, anticipation.ts',tag('GSAP',C.gold)+'<i>  one file per win moment</i>'],
+ ['│  ├─ fx/Title.ts, Particles.ts',tag('Pixi',C.pink)+'<i>  win titles, pooled coins and sparks</i>'],
  ['│  ├─ view/symbols.ts',tag('Pixi',C.pink)+'<i>  vector icons drawn in code</i>'],
  ['│  ├─ view/Reels.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  spin, stop bounce, blur</i>'],
  ['│  ├─ view/Background.ts, Hud.ts, Logo.ts',tag('Pixi',C.pink)],
- ['│  ├─ audio/Sfx.ts',tag('Web Audio',C.mute)+'<i>  synth instruments + music</i>'],
+ ['│  ├─ audio/Sfx.ts, theory.ts',tag('Web Audio',C.mute)+'<i>  sound engine, scales, music</i>'],
+ ['│  ├─ audio/kits/egypt.ts, space.ts, candy.ts',tag('Web Audio',C.mute)+'<i>  one instrument kit per theme</i>'],
  ['│  └─ ui/gui.ts, hints.ts, gui.css',tag('lil-gui',C.violet)+'<i>  the panel, icons, hints</i>'],
- ['├─ tests/math.test.ts',tag('Vitest',C.teal)],
+ ['├─ tests/',tag('Vitest',C.teal)+'<i>  win maths + screen fitting</i>'],
  ['├─ dev/sheet.html, sound.html','<i>  symbol sheet + sound recorder</i>'],
- ['└─ docs/','<i>  spec, guide, this page</i>'],
+ ['└─ docs/','<i>  spec, this page, file map, process log</i>'],
 ];
 document.getElementById('tree').innerHTML=tree.map(([a,b])=>`<b>${esc(a)}</b> ${b}`).join('\n');
 }

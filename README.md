@@ -6,13 +6,19 @@ effect can be changed live from the side panel.
 
 A slot-game effects showcase.
 
+![Mega win, Egypt theme](docs/images/egypt-mega.png)
+
+| Space | Candy |
+| --- | --- |
+| ![Mega win, Space theme](docs/images/space-mega.png) | ![Big win, Candy theme](docs/images/candy-big.png) |
+
 ## Run it
 
 ```bash
 npm install
 npm run dev      # local dev server
 npm run build    # static site in dist/, ready for itch.io or GitHub Pages
-npm test         # slot math tests
+npm test         # slot math and screen-fit tests
 ```
 
 Space or the SPIN button spins. Tap during a big win to skip it.
@@ -31,20 +37,30 @@ theme on one page, handy when tuning the icon painters.
 
 ## Where things live
 
+A visual map of every file, with what it does and why it exists, is in
+`docs/FILES.html`. In short:
+
 | Path | What it holds |
 | --- | --- |
+| `src/main.ts` | Builds the stage and layers, runs the spin loop. |
+| `src/layout/fit.ts` | Fits the design canvas to any screen: landscape, portrait, embeds, resize. Pure maths, tested. |
 | `src/game/math.ts` | Paylines, paytable, win evaluation, win tiers, demo outcomes. No rendering. |
-| `src/config/themes.ts` | Palettes, fonts, frame and HUD materials, symbols and particle styles per theme. Add `image` to a symbol to replace its procedural icon with real art. |
+| `src/config/themes.ts` | Palettes, fonts, frame and HUD materials, symbols, particle styles and sound per theme. Add `image` to a symbol to replace its procedural icon with real art. |
 | `src/fx/presets.ts` | Every effect number in one object. Themes override it. |
-| `src/fx/Effects.ts` | Win lines, pulse, flash, shake, big and mega win. |
-| `src/fx/Particles.ts` | Pooled particle system, capped at 300 for phones. |
+| `src/fx/Effects.ts` | Shared building blocks: shake, flash, dim, shockwave, sparkle burst. |
+| `src/fx/smallWin.ts`, `bigWin.ts`, `anticipation.ts` | One file per win moment, each composed from the building blocks. |
+| `src/fx/Title.ts`, `src/fx/Particles.ts` | Styled win titles with shine; pooled particle system, capped at 300 for phones. |
 | `src/view/Reels.ts` | Reels: spin, motion blur, bounce stop, anticipation glow, themed frame and marquee lights. |
 | `src/view/symbols.ts` | Procedural icon painters (scarab, rocket, cupcake, cut gems, jellies...) with a shared material: shadow, outline, gradient body, gloss, rim light. |
-| `src/view/textures.ts` | Bakes symbols (plates and badges for WILD / BONUS) and particle textures. |
+| `src/view/textures.ts` | Bakes symbols and particle textures once at load. |
 | `src/view/Background.ts` | Themed scenes with ambient motion: desert sunset, nebula, candy sky. |
-| `src/view/Hud.ts`, `src/view/Logo.ts` | Control bar (balance, win, bet, lines, SPIN button) and logo plaque. |
+| `src/view/Hud.ts`, `src/view/Logo.ts` | Control bar (balance, win, bet, SPIN button) and logo. |
 | `src/view/paint.ts` | Colour helpers, gradients and soft procedural textures (glows, rays, rings). |
-| `src/ui/gui.ts`, `src/ui/gui.css` | The tuning panel and its skin. |
+| `src/audio/Sfx.ts` | Web Audio engine: voices, reverb, music bus, and every game sound. No audio files. |
+| `src/audio/theory.ts`, `src/audio/kits/` | Scales and note maths; one instrument kit per theme (oud and darbuka, lasers and synths, marimba and pops). |
+| `src/ui/` | The tuning panel, its skin, slider icons and hints, fonts. |
+| `dev/` | Dev-only pages: symbol sheet, offline sound recorder. Not shipped. |
+| `docs/` | Visual explainer with live lessons, file map, spec, process log with before/after images. |
 
 ## Status
 

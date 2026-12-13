@@ -12,33 +12,12 @@
  * bouncy with the same code.
  */
 
-export interface ThemeSound {
-  /** Root note in Hz for chords and melodies */
-  root: number;
-  /** Waveform for plucks and arpeggios */
-  wave: OscillatorType;
-  /** 0..1, how bright/metallic coins and bells are */
-  sparkle: number;
-  /** The mode: 7 semitone steps from the root */
-  scale?: number[];
-  /** Chord progression for the big win fanfare, as scale degrees (0 = home chord) */
-  prog?: number[];
-  /** Which instrument kit the theme plays: Egyptian ensemble, synths and lasers, or toy-box percussion */
-  kit?: Kit;
-}
+import { DEFAULT_SOUND, MODES, hz, type Kit, type ThemeSound } from './theory';
+import { blip, laser, subKick, synth } from './kits/space';
+import { darbuka, ney, oud, zill } from './kits/egypt';
+import { marimba, pop, slideWhistle } from './kits/candy';
 
-export type Kit = 'orchestra' | 'egypt' | 'space' | 'candy';
-
-export const MODES = {
-  major: [0, 2, 4, 5, 7, 9, 11],
-  lydian: [0, 2, 4, 6, 7, 9, 11],
-  /** "Egyptian" sound: flat 2nd + major 3rd */
-  phrygianDominant: [0, 1, 4, 5, 7, 8, 10],
-};
-
-export const DEFAULT_SOUND: ThemeSound = { root: 261.63, wave: 'triangle', sparkle: 0.6, scale: MODES.major, prog: [0, 3, 4, 0] };
-
-const hz = (root: number, s: number) => root * Math.pow(2, s / 12);
+export { DEFAULT_SOUND, MODES, type Kit, type ThemeSound } from './theory';
 
 interface VoiceOpts {
   at?: number;
@@ -60,7 +39,7 @@ interface VoiceOpts {
   vibrato?: { rate: number; depth: number; delay?: number };
 }
 
-class SfxEngine {
+export class SfxEngine {
   private ctx: BaseAudioContext | null = null;
   private offline = false;
   /** Dev only: shifts scheduling forward, to lay out a sequence in an offline render. */
@@ -158,7 +137,7 @@ class SfxEngine {
   // ---------- instruments ----------
 
   /** One oscillator voice with attack / sustain / release, optional filter sweep and reverb send. */
-  private voice(freq: number, o: VoiceOpts = {}) {
+  voice(freq: number, o: VoiceOpts = {}) {
     const ctx = this.ready();
     if (!ctx) return;
     const t = (ctx.currentTime + this.offset) + (o.at ?? 0);
@@ -218,7 +197,7 @@ class SfxEngine {
   }
 
   /** Filtered noise: whooshes, cymbals, drum skins. */
-  private noise(o: { at?: number; dur?: number; gain?: number; type?: BiquadFilterType; from?: number; to?: number; q?: number; swell?: boolean; rev?: number; bus?: AudioNode } = {}) {
+  noise(o: { at?: number; dur?: number; gain?: number; type?: BiquadFilterType; from?: number; to?: number; q?: number; swell?: boolean; rev?: number; bus?: AudioNode } = {}) {
     const ctx = this.ready();
     if (!ctx || !this.noiseBuf) return;
     const t = (ctx.currentTime + this.offset) + (o.at ?? 0);
@@ -291,83 +270,15 @@ class SfxEngine {
   private get kit(): Kit { return this.sound.kit ?? 'orchestra'; }
 
   // ---------- theme instruments ----------
-  // Every theme answers the same few questions differently:
-  // what plucks, what plays the melody, what hits, what jingles as coins.
-
-  /** Oud (Egypt): bright saw whose filter snaps shut, with a tiny pitch bend into the note. */
-  private oud(freq: number, at = 0, gain = 0.1, bus?: AudioNode) {
-    this.voice(freq * 0.985, { at, dur: 0.6, type: 'sawtooth', gain, slideTo: freq, rev: 0.3, filter: { from: 5000, to: 500, q: 3 }, bus });
-    this.voice(freq * 2, { at, dur: 0.25, type: 'triangle', gain: gain * 0.3, bus });
-  }
-
-  /** Ney flute (Egypt): soft triangle with breathy noise and a slow vibrato. */
-  private ney(freq: number, at = 0, dur = 0.4, gain = 0.07, bus?: AudioNode) {
-    this.voice(freq, { at, dur, type: 'triangle', gain, attack: 0.06, sustain: 0.8, release: 0.25, rev: 0.6, vibrato: { rate: 5.5, depth: 18 }, bus });
-    this.noise({ at, dur: dur * 0.8, gain: gain * 0.25, type: 'bandpass', from: freq * 2, q: 4, rev: 0.4, bus });
-  }
-
-  /** Darbuka (Egypt): "doum" is deep and round, "tek" is a dry high slap. */
-  private darbuka(kind: 'doum' | 'tek', at = 0, gain = 0.4, bus?: AudioNode) {
-    if (kind === 'doum') {
-      this.voice(140, { at, dur: 0.35, type: 'sine', gain, slideTo: 90, rev: 0.2, bus });
-      this.noise({ at, dur: 0.05, gain: gain * 0.3, type: 'lowpass', from: 1200, bus });
-    } else {
-      this.noise({ at, dur: 0.07, gain: gain * 0.8, type: 'bandpass', from: 3200, q: 2.5, rev: 0.15, bus });
-      this.voice(620, { at, dur: 0.05, type: 'triangle', gain: gain * 0.35, bus });
-    }
-  }
-
-  /** Finger cymbals / zills (Egypt): long metallic ring. */
-  private zill(at = 0, gain = 0.05) {
-    const f = 3100 + Math.random() * 500;
-    [1, 1.59, 2.14, 2.9].forEach((m, i) => this.voice(f * m, { at, dur: 0.9 - i * 0.18, type: 'sine', gain: gain / (i + 1), rev: 0.4 }));
-  }
-
-  /** Laser (Space): square wave diving in pitch. */
-  private laser(at = 0, gain = 0.06, from = 2400, to = 180, dur = 0.22, bus?: AudioNode) {
-    this.voice(from, { at, dur, type: 'square', gain, slideTo: to, rev: 0.3, filter: { from: 6000, to: 1200 }, bus });
-  }
-
-  /** Synth lead (Space): detuned saws through a resonant filter that sweeps open. */
-  private synth(freq: number, at = 0, dur = 0.3, gain = 0.05, bus?: AudioNode) {
-    for (const det of [-14, 0, 14]) {
-      this.voice(freq, { at, dur, type: 'sawtooth', gain, attack: 0.01, sustain: 0.5, release: 0.3, detune: det, rev: 0.5, filter: { from: 300, peak: 5000, to: 900, q: 6 }, bus });
-    }
-  }
-
-  /** Sub kick (Space): a sine dropping from 120 to 40 Hz, felt more than heard. */
-  private subKick(at = 0, gain = 0.6, bus?: AudioNode) {
-    this.voice(120, { at, dur: 0.45, type: 'sine', gain, slideTo: 38, bus });
-  }
-
-  /** Digital blip (Space coins): a short square chirping upwards. */
-  private blip(at = 0, gain = 0.04) {
-    const f = 1200 + Math.random() * 900;
-    this.voice(f, { at, dur: 0.09, type: 'square', gain, slideTo: f * 1.9, rev: 0.25, filter: { from: 5000 } });
-  }
-
-  /** Marimba (Candy): wooden bar, a fundamental plus a fast 4x overtone. */
-  private marimba(freq: number, at = 0, gain = 0.12, bus?: AudioNode) {
-    this.voice(freq, { at, dur: 0.5, type: 'sine', gain, rev: 0.25, bus });
-    this.voice(freq * 4, { at, dur: 0.06, type: 'sine', gain: gain * 0.4, bus });
-  }
-
-  /** Bubble pop (Candy): a sine that jumps down in pitch very fast. */
-  private pop(at = 0, gain = 0.12, freq = 700 + Math.random() * 600, bus?: AudioNode) {
-    this.voice(freq, { at, dur: 0.07, type: 'sine', gain, slideTo: freq * 0.35, bus });
-  }
-
-  /** Slide whistle (Candy): sine gliding, with a wobble. */
-  private slideWhistle(from: number, to: number, at = 0, dur = 0.8, gain = 0.06, bus?: AudioNode) {
-    this.voice(from, { at, dur, type: 'sine', gain, attack: 0.05, sustain: 0.9, release: 0.1, slideTo: to, vibrato: { rate: 7, depth: 30, delay: 0.05 }, rev: 0.3, bus });
-  }
+  // Each theme kit lives in its own file under kits/: what plucks, what plays the melody,
+  // what hits, what jingles as coins. The engine below picks the kit's instrument.
 
   /** The theme's pluck: oud, synth blip or marimba (orchestra: filtered pluck). */
   private pluck(freq: number, at = 0, gain = 0.1, dur = 0.35, bus?: AudioNode) {
     switch (this.kit) {
-      case 'egypt': return this.oud(freq, at, gain, bus);
+      case 'egypt': return oud(this, freq, at, gain, bus);
       case 'space': return this.voice(freq, { at, dur: 0.18, type: 'square', gain: gain * 0.6, rev: 0.5, filter: { from: 4000, to: 400, q: 5 }, bus });
-      case 'candy': return this.marimba(freq, at, gain * 1.2, bus);
+      case 'candy': return marimba(this, freq, at, gain * 1.2, bus);
       default: return this.voice(freq, { at, dur, gain, rev: 0.35, filter: { from: 4000, to: 800 }, bus });
     }
   }
@@ -375,8 +286,8 @@ class SfxEngine {
   /** The theme's melody voice: ney flute, synth lead, glockenspiel or bell. */
   private lead(freq: number, at = 0, dur = 0.4, gain = 0.06, bus?: AudioNode) {
     switch (this.kit) {
-      case 'egypt': return this.ney(freq, at, dur, gain * 1.1, bus);
-      case 'space': return this.synth(freq, at, dur, gain * 0.7, bus);
+      case 'egypt': return ney(this, freq, at, dur, gain * 1.1, bus);
+      case 'space': return synth(this, freq, at, dur, gain * 0.7, bus);
       case 'candy': return this.bell(freq, at, gain, dur + 0.4, bus);
       default: return this.bell(freq, at, gain, dur + 0.6, bus);
     }
@@ -385,9 +296,9 @@ class SfxEngine {
   /** The theme's drum hit (accent = the strong beat). */
   private drum(at: number, accent: boolean, gain = 0.4, bus?: AudioNode) {
     switch (this.kit) {
-      case 'egypt': return this.darbuka(accent ? 'doum' : 'tek', at, gain, bus);
-      case 'space': return accent ? this.subKick(at, gain * 1.2, bus) : this.noise({ at, dur: 0.04, gain: gain * 0.3, type: 'highpass', from: 7000, bus });
-      case 'candy': return accent ? this.timpani(hz(this.sound.root / 2, 0), at, gain * 0.6, bus) : this.pop(at, gain * 0.35, 500, bus);
+      case 'egypt': return darbuka(this, accent ? 'doum' : 'tek', at, gain, bus);
+      case 'space': return accent ? subKick(this, at, gain * 1.2, bus) : this.noise({ at, dur: 0.04, gain: gain * 0.3, type: 'highpass', from: 7000, bus });
+      case 'candy': return accent ? this.timpani(hz(this.sound.root / 2, 0), at, gain * 0.6, bus) : pop(this, at, gain * 0.35, 500, bus);
       default: return this.timpani(hz(this.sound.root / 2, 0), at, gain, bus);
     }
   }
@@ -395,13 +306,13 @@ class SfxEngine {
   /** A chord stab for the fanfare: brass for most, a supersaw for Space, plus the theme's colour. */
   private stab(chord: number[], at: number, dur: number, gain: number, bus: AudioNode) {
     if (this.kit === 'space') {
-      chord.forEach((f) => this.synth(f, at, dur, gain * 0.6, bus));
+      chord.forEach((f) => synth(this, f, at, dur, gain * 0.6, bus));
       return;
     }
     chord.forEach((f) => this.brass(f, at, dur, this.kit === 'candy' ? gain * 0.6 : gain, bus));
     // Egypt strums the chord on the oud too; Candy doubles it on marimba
-    if (this.kit === 'egypt') chord.forEach((f, i) => this.oud(f, at + i * 0.025, 0.06, bus));
-    if (this.kit === 'candy') chord.forEach((f) => this.marimba(f * 2, at, 0.06, bus));
+    if (this.kit === 'egypt') chord.forEach((f, i) => oud(this, f, at + i * 0.025, 0.06, bus));
+    if (this.kit === 'candy') chord.forEach((f) => marimba(this, f * 2, at, 0.06, bus));
   }
 
   /** A fresh music bus; the previous one fades out (used when skipping or upgrading). */
@@ -416,7 +327,7 @@ class SfxEngine {
   // ---------- the sounds ----------
 
   click() {
-    if (this.kit === 'candy') return this.pop(0, 0.08, 900);
+    if (this.kit === 'candy') return pop(this, 0, 0.08, 900);
     this.voice(1800, { dur: 0.04, type: 'square', gain: 0.04 });
     this.voice(900, { dur: 0.06, type: 'sine', gain: 0.07 });
   }
@@ -424,8 +335,8 @@ class SfxEngine {
   spinStart() {
     const r = this.sound.root;
     switch (this.kit) {
-      case 'space': this.laser(0, 0.05, 200, 1800, 0.35); break; // warp up
-      case 'candy': this.slideWhistle(500, 1100, 0, 0.3, 0.05); break;
+      case 'space': laser(this, 0, 0.05, 200, 1800, 0.35); break; // warp up
+      case 'candy': slideWhistle(this, 500, 1100, 0, 0.3, 0.05); break;
       default: this.noise({ dur: 0.4, gain: 0.1, from: 400, to: 2600, q: 0.8 });
     }
     this.pluck(hz(r, this.deg(0)), 0, 0.08);
@@ -435,7 +346,7 @@ class SfxEngine {
   reelStop(index: number) {
     const r = this.sound.root;
     this.drum(0, true, 0.3);
-    if (this.kit === 'space') this.laser(0, 0.03, 1600, 300, 0.12);
+    if (this.kit === 'space') laser(this, 0, 0.03, 1600, 300, 0.12);
     this.pluck(hz(r, this.deg([0, 2, 4, 5, 7][index] ?? index)), 0.01, 0.09);
   }
 
@@ -493,9 +404,9 @@ class SfxEngine {
       gap = Math.max(0.2, gap * 0.85);
     }
     // theme colour on top of the tension
-    if (this.kit === 'egypt') for (let i = 0; i < len / 0.12; i++) this.ney(hz(r * 2, this.deg(i % 2 ? 1 : 0)), i * 0.12, 0.1, 0.025 + i * 0.002, bus); // trill
-    if (this.kit === 'candy') this.slideWhistle(hz(r, 0), hz(r, 12), 0, len, 0.05, bus);
-    if (this.kit === 'space') for (let i = 0; i < len / 0.3; i++) this.laser(i * 0.3, 0.02, 2600, 1200, 0.1, bus);
+    if (this.kit === 'egypt') for (let i = 0; i < len / 0.12; i++) ney(this, hz(r * 2, this.deg(i % 2 ? 1 : 0)), i * 0.12, 0.1, 0.025 + i * 0.002, bus); // trill
+    if (this.kit === 'candy') slideWhistle(this, hz(r, 0), hz(r, 12), 0, len, 0.05, bus);
+    if (this.kit === 'space') for (let i = 0; i < len / 0.3; i++) laser(this, i * 0.3, 0.02, 2600, 1200, 0.1, bus);
     this.noise({ dur: len, gain: 0.12, type: 'highpass', from: 3000, to: 8000, q: 0.5, swell: true, bus });
     this.riser = {
       stop: (now) => {
@@ -528,8 +439,8 @@ class SfxEngine {
     this.crash(0, 2.2, 0.2);
     this.voice(55, { dur: 0.9, type: 'sine', gain: 0.55, slideTo: 32 }); // sub boom
     this.drum(0, true, 0.6, bus);
-    if (this.kit === 'space') this.laser(0, 0.06, 3000, 100, 0.6, bus);
-    if (this.kit === 'candy') for (let i = 0; i < 8; i++) this.pop(i * 0.04, 0.08, 500 + i * 120, bus);
+    if (this.kit === 'space') laser(this, 0, 0.06, 3000, 100, 0.6, bus);
+    if (this.kit === 'candy') for (let i = 0; i < 8; i++) pop(this, i * 0.04, 0.08, 500 + i * 120, bus);
     this.fanfare(0, r, bus, mega);
     this.bed(1.5, Math.max(1, seconds - 1.5), r, bus);
   }
@@ -548,7 +459,7 @@ class SfxEngine {
       if (!last) this.drum(t + beat * 0.5, false, 0.25, bus);
     });
     // Egypt: an ornamented ney run up the scale into the last chord
-    if (this.kit === 'egypt') for (let i = 0; i < 6; i++) this.ney(hz(root * 2, this.deg(i)), at + (prog.length - 1) * beat - 0.3 + i * 0.05, 0.06, 0.04, bus);
+    if (this.kit === 'egypt') for (let i = 0; i < 6; i++) ney(this, hz(root * 2, this.deg(i)), at + (prog.length - 1) * beat - 0.3 + i * 0.05, 0.06, 0.04, bus);
   }
 
   /** Background bed: pad on the home chord with a rolling arpeggio in the theme's pluck. */
@@ -561,7 +472,7 @@ class SfxEngine {
       if (this.kit === 'orchestra') this.voice(f, { at: at + i * 0.18, dur: 0.25, type: 'triangle', gain: 0.055, rev: 0.5, bus });
       else this.pluck(f, at + i * 0.18, 0.05, 0.25, bus);
       // Egypt keeps a darbuka groove going: doum . tek tek
-      if (this.kit === 'egypt' && i % 4 !== 1) this.darbuka(i % 4 === 0 ? 'doum' : 'tek', at + i * 0.18, 0.18, bus);
+      if (this.kit === 'egypt' && i % 4 !== 1) darbuka(this, i % 4 === 0 ? 'doum' : 'tek', at + i * 0.18, 0.18, bus);
     }
   }
 
@@ -574,8 +485,8 @@ class SfxEngine {
     for (let i = 0; i < 10; i++) this.drum(i * 0.035, i % 2 === 0, 0.12 + i * 0.03, bus);
     this.crash(0.05, 2.6, 0.22);
     this.voice(55, { dur: 1.1, type: 'sine', gain: 0.6, slideTo: 30 });
-    if (this.kit === 'candy') this.slideWhistle(400, 1600, 0, 0.35, 0.07, bus);
-    if (this.kit === 'space') this.laser(0, 0.07, 120, 3200, 0.4, bus);
+    if (this.kit === 'candy') slideWhistle(this, 400, 1600, 0, 0.35, 0.07, bus);
+    if (this.kit === 'space') laser(this, 0, 0.07, 120, 3200, 0.4, bus);
     this.fanfare(0.05, r, bus, true);
     const prog = this.sound.prog ?? [0, 3, 4, 0];
     this.stab(this.triad(prog[prog.length - 1], r * 2), 0.05 + (prog.length - 1) * 0.3, 1.2, 0.035, bus);
@@ -635,8 +546,8 @@ class SfxEngine {
     const d = Math.min(13, Math.floor(progress * 14));
     const f = hz(this.sound.root * 4, this.deg(d));
     if (this.kit === 'space') return this.voice(f, { dur: 0.06, type: 'square', gain: 0.025, rev: 0.3, filter: { from: 3000 } });
-    if (this.kit === 'candy') return this.marimba(f / 2, 0, 0.06);
-    if (this.kit === 'egypt') return this.oud(f / 2, 0, 0.04);
+    if (this.kit === 'candy') return marimba(this, f / 2, 0, 0.06);
+    if (this.kit === 'egypt') return oud(this, f / 2, 0, 0.04);
     this.voice(f, { dur: 0.12, type: 'sine', gain: 0.04, rev: 0.3 });
   }
 
@@ -648,18 +559,18 @@ class SfxEngine {
     this.drum(0, true, 0.55);
     this.stab(this.triad(0, r), 0, 0.9, 0.05, bus);
     this.lead(hz(r * 4, 0), 0.02, 1.2, 0.07);
-    if (this.kit === 'egypt') this.zill(0.05, 0.06);
-    if (this.kit === 'candy') for (let i = 0; i < 6; i++) this.pop(0.05 + i * 0.05, 0.07);
-    if (this.kit === 'space') this.laser(0.02, 0.05, 200, 2600, 0.5);
+    if (this.kit === 'egypt') zill(this, 0.05, 0.06);
+    if (this.kit === 'candy') for (let i = 0; i < 6; i++) pop(this, 0.05 + i * 0.05, 0.07);
+    if (this.kit === 'space') laser(this, 0.02, 0.05, 200, 2600, 0.5);
     this.stopMusic(1.2);
   }
 
   /** Coin: metal clink (Orchestra), finger cymbal (Egypt), digital blip (Space), bubble pop (Candy). */
   coin(at = 0) {
     switch (this.kit) {
-      case 'egypt': return this.zill(at, 0.035);
-      case 'space': return this.blip(at);
-      case 'candy': return this.pop(at, 0.09);
+      case 'egypt': return zill(this, at, 0.035);
+      case 'space': return blip(this, at);
+      case 'candy': return pop(this, at, 0.09);
     }
     const f = 2200 + Math.random() * 1400;
     const g = 0.05 * (0.6 + this.sound.sparkle);
@@ -673,9 +584,6 @@ class SfxEngine {
     for (let i = 0; i < count; i++) this.coin(Math.random() * seconds);
   }
 
-  whoosh() {
-    this.noise({ dur: 0.4, gain: 0.1, from: 2500, to: 300, q: 0.8 });
-  }
 }
 
 export const sfx = new SfxEngine();

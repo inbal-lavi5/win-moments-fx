@@ -4,6 +4,7 @@ import { THEMES, type Theme } from './config/themes';
 import { DESIGN_H, DESIGN_W, Effects } from './fx/Effects';
 import { Particles } from './fx/Particles';
 import { DEFAULT_SOUND, sfx } from './audio/Sfx';
+import { measure, visibleHeight, watchScreen } from './layout/fit';
 import { fxForTheme, type FxParams } from './fx/presets';
 import {
   demoGrid, evaluate, makeRng, needsAnticipation, randomGrid, TOTAL_BET, type DemoOutcome,
@@ -99,47 +100,24 @@ async function boot() {
     effects.area = { w, h, cx: w / 2, cy: reels.view.y + (reels.height * s) / 2 - (portrait ? 0 : 10) };
   }
 
-  // On wide screens leave room on the right for the settings panel.
   function fit() {
     // Pixi's own resizeTo waits a frame; resize now so we read the new size.
     app.resize();
-    const sw = app.screen.width;
-    // Some embeds report a taller window than is actually visible: trust the smaller of the two.
-    const sh = Math.min(app.screen.height, window.visualViewport?.height ?? Infinity);
-    const portrait = sh > sw;
-    const panel = !portrait && sw >= 900 ? GUI_WIDTH : 0;
-    const w = sw - panel;
-    const next = portrait
-      ? { w: PORTRAIT_W, h: Math.round(Math.min(1900, Math.max(1200, (PORTRAIT_W * sh) / sw))), portrait }
-      : { w: DESIGN_W, h: DESIGN_H, portrait };
-    const changed = next.w !== design.w || next.h !== design.h || next.portrait !== design.portrait;
-    Object.assign(design, next);
+    const m = measure(app.screen.width, visibleHeight(app.screen.height), {
+      designW: DESIGN_W, designH: DESIGN_H, portraitW: PORTRAIT_W, panelW: GUI_WIDTH,
+    });
+    const changed = m.design.w !== design.w || m.design.h !== design.h || m.design.portrait !== design.portrait;
+    Object.assign(design, m.design);
     if (changed) {
       background.rebuild(design.w, design.h);
       layout();
     }
-    // keep a small margin so the machine never touches (or slips past) the frame's edges
-    const margin = portrait ? 1 : 0.97;
-    const s = Math.min(w / design.w, sh / design.h) * margin;
-    root.scale.set(s);
-    root.position.set((w - design.w * s) / 2, (sh - design.h * s) / 2);
+    root.scale.set(m.scale);
+    root.position.set(m.x, m.y);
   }
   paintTheme();
   fit();
-  // Window resizes, rotation, and the page's frame changing size (e.g. inside an embed).
-  let fitQueued = false;
-  const queueFit = () => {
-    if (fitQueued) return;
-    fitQueued = true;
-    requestAnimationFrame(() => {
-      fitQueued = false;
-      fit();
-    });
-  };
-  window.addEventListener('resize', queueFit);
-  window.addEventListener('orientationchange', queueFit);
-  window.visualViewport?.addEventListener('resize', queueFit);
-  new ResizeObserver(queueFit).observe(document.getElementById('app')!);
+  watchScreen(document.getElementById('app')!, fit);
 
   // ---------- game loop ----------
   const rng = makeRng(Date.now() & 0xffffffff);

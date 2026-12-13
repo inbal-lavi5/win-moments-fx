@@ -84,20 +84,19 @@ footer{color:var(--mute);font-size:13.5px;padding:30px 0 50px}
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#top">התחלה</a><a href="#map">איך החלקים מתחברים</a><a href="#files">כל הקבצים</a><a href="#clean">הצעת ניקוי</a><a href="#itch">העלאה לאיץ׳</a>
+  <a href="#top">התחלה</a><a href="#map">איך החלקים מתחברים</a><a href="#files">כל הקבצים</a><a href="#clean">הניקוי שבוצע</a><a href="#itch">העלאה לאיץ׳</a>
 </div></nav>
 
 <section id="top"><div class="wrap">
   <h1>מפת הקבצים</h1>
   <div class="en" style="font-size:18px;color:var(--gold);margin:6px 0 14px">Win Moments FX</div>
-  <p class="lead">כל קובץ בפרויקט: מה הוא עושה, למה הוא קיים, וכמה הוא גדול. הקבצים מסומנים בצבע לפי התפקיד שלהם. קבצים שהייתי מציעה לנקות מסומנים באדום, ושום דבר לא נמחק עד שתאשרי.</p>
+  <p class="lead">כל קובץ בפרויקט: מה הוא עושה, למה הוא קיים, וכמה הוא גדול. הקבצים מסומנים בצבע לפי התפקיד שלהם. בסוף הדף: מה נוקה וסודר, לפני ואחרי.</p>
   <div class="legend">
     <span class="tag t-core">● ליבה: המשחק עצמו</span>
     <span class="tag t-cfg">● הגדרות בנייה</span>
     <span class="tag t-dev">● כלי פיתוח שלי</span>
     <span class="tag t-doc">● תיעוד ולמידה</span>
-    <span class="tag t-cut">● הצעה לניקוי</span>
-  </div>
+      </div>
   <h3 style="margin-top:26px">איפה הקוד שוקל הכי הרבה (שורות קוד)</h3>
   <div class="bars" id="bars"></div>
 </div></section>
@@ -142,27 +141,42 @@ footer{color:var(--mute);font-size:13.5px;padding:30px 0 50px}
 </div></section>
 
 <section id="clean"><div class="wrap">
-  <h2>הצעת ניקוי וסידור</h2>
-  <div class="status">⏸ זו הצעה בלבד. שום דבר לא נמחק ולא הוזז. מחכה לאישור שלך, אפשר לאשר חלק.</div>
-  <h3 style="margin:10px 0 6px">א. דברים למחוק</h3>
-  <div class="plan">
-    <div class="item"><div class="num">1</div><div><h3>תיקיית צילומי המסך הישנה</h3><div class="en">docs/screenshots/ (19 PNG, 8.8MB)</div><p>הצילומים מהבנייה הראשונה. את הרגעים החשובים כבר יש בתיקיית לפני ואחרי של יומן התהליך, ואף מסמך לא מפנה לכאן. מציעה לשמור שלוש תמונות יפות לקובץ ההסבר הראשי ולמחוק את השאר.</p></div><div class="gain">חוסך כ־8MB</div></div>
-    <div class="item"><div class="num">2</div><div><h3>פונקציית צליל שאף אחד לא קורא לה</h3><div class="en">whoosh() in src/audio/Sfx.ts</div><p>צליל רוח שנכתב בהתחלה ולא בשימוש. קוד מת מבלבל את מי שקורא.</p></div><div class="gain">קוד נקי יותר</div></div>
-    <div class="item"><div class="num">3</div><div><h3>המדריך הישן בטקסט</h3><div class="en">docs/guide.md</div><p>דף ההסבר החזותי עם השיעורים החיים כבר מכסה את רוב מה שכתוב כאן. מציעה להעביר את החלק על הוספת ערכת נושא חדשה לדף ההסבר, ואז למחוק.</p></div><div class="gain">מקור אחד במקום שניים</div></div>
+  <h2>הניקוי שבוצע</h2>
+  <div class="status" style="background:#0f2a26;color:var(--teal);border-color:#245e54">✓ בוצע באישורך. המשחק נראה ונשמע אותו דבר: נבדק בצילומים, בלחיצה על כפתור הסיבוב ובהשוואת עוצמת הצליל.</div>
+  <div class="wide"><svg viewBox="0 0 1000 400" role="img" aria-label="מבנה התיקיות לפני ואחרי">
+    <g font-family="monospace" font-size="14" fill="#ece8ff">
+      <text x="20" y="30" font-family="Rubik,sans-serif" font-size="18" fill="#ff6b6b">before</text>
+      <text x="520" y="30" font-family="Rubik,sans-serif" font-size="18" fill="#5fe0c8">after</text>
+      <g fill="#a9a1d6">
+        <text x="20" y="70">src/fx/Effects.ts</text><rect x="210" y="58" width="255" height="14" rx="7" fill="#ff6b6b"/><text x="20" y="92" font-size="12">every win moment, 637 lines</text>
+        <text x="20" y="140">src/audio/Sfx.ts</text><rect x="210" y="128" width="272" height="14" rx="7" fill="#ff6b6b"/><text x="20" y="162" font-size="12">engine + all kits + unused sound, 681</text>
+        <text x="20" y="210">src/main.ts</text><rect x="210" y="198" width="91" height="14" rx="7" fill="#ff6b6b"/><text x="20" y="232" font-size="12">glue + screen fitting, 228</text>
+        <text x="20" y="280">docs/screenshots/</text><text x="210" y="280" fill="#ff6b6b">19 PNG, 8.8MB</text>
+        <text x="20" y="320">docs/guide.md</text><text x="210" y="320" fill="#ff6b6b">duplicate guide</text>
+        <text x="20" y="360">tests/</text><text x="210" y="360">1 test file</text>
+      </g>
+      <line x1="500" y1="20" x2="500" y2="390" stroke="#3a3274"/>
+      <g fill="#a9a1d6">
+        <text x="520" y="55">fx/Effects.ts</text><rect x="720" y="44" width="65" height="12" rx="6" fill="#ffc94a"/>
+        <text x="520" y="73">fx/smallWin.ts</text><rect x="720" y="62" width="81" height="12" rx="6" fill="#ffc94a"/>
+        <text x="520" y="91">fx/bigWin.ts</text><rect x="720" y="80" width="86" height="12" rx="6" fill="#ffc94a"/>
+        <text x="520" y="109">fx/anticipation.ts, Title.ts</text><rect x="760" y="98" width="24" height="12" rx="6" fill="#ffc94a"/>
+        <text x="520" y="140">audio/Sfx.ts</text><rect x="720" y="129" width="236" height="12" rx="6" fill="#5fe0c8"/>
+        <text x="520" y="158">audio/theory.ts</text><rect x="720" y="147" width="12" height="12" rx="6" fill="#5fe0c8"/>
+        <text x="520" y="176">audio/kits/egypt, space, candy</text><rect x="790" y="165" width="12" height="12" rx="6" fill="#5fe0c8"/>
+        <text x="520" y="210">main.ts</text><rect x="720" y="199" width="82" height="12" rx="6" fill="#9b7bff"/>
+        <text x="520" y="228">layout/fit.ts</text><rect x="720" y="217" width="22" height="12" rx="6" fill="#9b7bff"/>
+        <text x="520" y="280">docs/images/</text><text x="720" y="280" fill="#5fe0c8">3 PNG for the README</text>
+        <text x="520" y="320">docs/explainer.html</text><text x="720" y="320" fill="#5fe0c8">+ "how to add" recipes</text>
+        <text x="520" y="360">tests/</text><text x="720" y="360" fill="#5fe0c8">+ screen-fit tests</text>
+      </g>
+    </g>
+  </svg></div>
+  <div class="plan" style="margin-top:18px">
+    <div class="item"><div class="num">✓</div><div><h3>נמחקו: צילומי המסך הישנים, המדריך הכפול, וצליל שלא היה בשימוש</h3><p>שלוש תמונות יפות נשמרו לדף הכניסה של הקוד. המתכונים מהמדריך עברו לדף ההסבר.</p></div><div class="gain">חוסך כ־8MB</div></div>
+    <div class="item arch"><div class="num">✓</div><div><h3>פוצלו: קובץ האפקטים, קובץ הסאונד וקובץ הפתיחה</h3><p>קובץ לכל רגע זכייה, קובץ לכל ערכת כלים, והתאמת המסך בקובץ משלה עם בדיקות.</p></div><div class="gain">ספרייה מודולרית</div></div>
+    <div class="item you"><div class="num">✓</div><div><h3>במחשב שלך</h3><p>הקובץ הישן נמחק. את תיקיית קבצי ההעברה אפשר למחוק אחרי שהעדכון הזה נקלט.</p></div><div class="gain">כ־70MB</div></div>
   </div>
-  <h3 style="margin:22px 0 6px">ב. סידור הארכיטקטורה (בלי לשנות איך המשחק נראה)</h3>
-  <div class="plan">
-    <div class="item arch"><div class="num">4</div><div><h3>לפצל את קובץ האפקטים</h3><div class="en">src/fx/Effects.ts → winSmall.ts, bigWin.ts, anticipation.ts</div><p>קובץ אחד של כמעט 640 שורות עם כל רגעי הזכייה. קובץ לכל רגע קל יותר להבין, וגם מראה ספריית אפקטים מודולרית.</p></div><div class="gain">ספרייה מודולרית</div></div>
-    <div class="item arch"><div class="num">5</div><div><h3>לפצל את קובץ הסאונד לערכות כלים</h3><div class="en">src/audio/Sfx.ts → engine.ts + kits/egypt.ts, space.ts, candy.ts</div><p>כרגע המנוע וכל הכלים של כל הנושאים באותו קובץ של 680 שורות. אחרי הפיצול, הוספת נושא חדש היא קובץ חדש אחד.</p></div><div class="gain">קל להוסיף נושא</div></div>
-    <div class="item arch"><div class="num">6</div><div><h3>להפריד את התאמת המסך מקובץ הפתיחה</h3><div class="en">src/main.ts → src/layout/fit.ts</div><p>הקוד שמתאים את המשחק לגודל המסך ולטלפון יעבור לקובץ משלו. קובץ הפתיחה יישאר קצר וברור.</p></div><div class="gain">קובץ פתיחה קצר</div></div>
-    <div class="item arch"><div class="num">7</div><div><h3>לעדכן את קובץ התיאור הראשי</h3><div class="en">README.md, docs/README.md</div><p>להוסיף צילום, קישור למשחק באיץ׳, וטבלת תיקיות מעודכנת. זה הדבר הראשון שרואים בקוד.</p></div><div class="gain">רושם ראשוני</div></div>
-  </div>
-  <h3 style="margin:22px 0 6px">ג. מה שרק את יכולה למחוק במחשב שלך</h3>
-  <div class="plan">
-    <div class="item you"><div class="num">8</div><div><h3>תיקיית קבצי ההעברה</h3><div class="en">C:\Users\User\Projects\win-moments-fx\_setup\</div><p>הארכיונים שבעזרתם העברתי עדכונים למחשב שלך. הם כבר לא נחוצים ולא נכנסים לגיט. אין לי הרשאת מחיקה, אז זה אצלך: למחוק את התיקייה כולה.</p></div><div class="gain">כ־50MB</div></div>
-    <div class="item you"><div class="num">9</div><div><h3>קובץ צליל ישן שנשאר</h3><div class="en">docs\sound-previews\egypt-big.mp3</div><p>גרסה ישנה שהוחלפה. לא בגיט, אפשר למחוק.</p></div><div class="gain">קטן</div></div>
-  </div>
-  <p style="margin-top:16px;color:var(--mute)">מה הייתי משאירה בכוונה: כלי הפיתוח, הבדיקות, תיקיית לפני ואחרי, יומן התהליך, דף ההסבר והספריות שהוא טוען. כל אלה מראים איך את עובדת.</p>
 </div></section>
 
 <section id="itch"><div class="wrap">
@@ -193,9 +207,11 @@ const F = [
   ['vite.config.ts',3,'cfg','הגדרת כלי הבנייה: נתיבים יחסיים.','בלי זה המשחק לא נטען כשמעלים אותו לאיץ׳.'],
   ['tsconfig.json',13,'cfg','הגדרות בדיקת הטיפוסים של השפה.','תופס שגיאות כתיב בקוד לפני שהן מגיעות למסך.'],
   ['.gitignore',4,'cfg','מה גיט לא שומר: ספריות מותקנות, התוצר הבנוי, והתמונות של אולפנים אחרים.','שומר את המאגר קטן, ולא מפרסם תמונות שאינן שלנו.'],
-  ['README.md',61,'doc','דף הכניסה של הקוד: איך מריצים ומה נמצא איפה.','הדבר הראשון שרואים בגיטהאב.','מציעה לעדכן: צילום וקישור לאיץ׳.']]},
+  ['README.md',80,'doc','דף הכניסה של הקוד: שלוש תמונות, איך מריצים, ומה נמצא איפה.','הדבר הראשון שרואים בגיטהאב.']]},
+ {dir:'src/layout/', icon:'📐', desc:'התאמה לגודל המסך, בנפרד מהמשחק.', files:[
+  ['src/layout/fit.ts',56,'core','מחשב את גודל המשחק, הקנה מידה והמיקום לכל מסך: מחשב, טלפון לאורך ולרוחב, חלון שמשנה גודל.','חישוב טהור בלי ציור, ולכן אפשר לבדוק אותו אוטומטית.']]},
  {dir:'src/', icon:'⚙️', desc:'קובץ הפתיחה שמחבר את כל החלקים.', files:[
-  ['src/main.ts',228,'core','מקים את הבמה, מסדר את השכבות, מתאים לגודל המסך ומריץ את מחזור הסיבוב.','חייב להיות מקום אחד שמחבר את כל החלקים.','מציעה להוציא ממנו את התאמת המסך.'],
+  ['src/main.ts',206,'core','מקים את הבמה, מסדר את השכבות ומריץ את מחזור הסיבוב.','חייב להיות מקום אחד שמחבר את כל החלקים.'],
   ['src/env.d.ts',2,'cfg','מסביר לבודק הטיפוסים איך לטפל בקבצי עיצוב ותמונות.','שורה טכנית שמונעת אזהרות.']]},
  {dir:'src/config/', icon:'🎨', desc:'הגדרות, לא לוגיקה. פה מוסיפים נושא חדש.', files:[
   ['src/config/themes.ts',153,'core','שלושת הנושאים: צבעים, סמלים, חלקיקים, סולם מוזיקלי וערכת כלים.','הלב של ספריית אפקטים עם ערכות נושא.']]},
@@ -210,32 +226,41 @@ const F = [
   ['src/view/Hud.ts',222,'core','פס התחתון: יתרה, הימור, זכייה וכפתור הסיבוב העגול.','השליטה של השחקן.'],
   ['src/view/Logo.ts',38,'core','הכותרת של המשחק למעלה.','מיתוג קטן לכל נושא.']]},
  {dir:'src/fx/', icon:'✨', desc:'רגעי הזכייה: לב הפרויקט.', files:[
-  ['src/fx/Effects.ts',637,'core','כל רגעי הזכייה: זכייה קטנה, ציפייה, זכייה גדולה ועליית דרגה לענקית, כולל רעידת מסך ומונה מספרים.','זה המוצר שאת מציגה.','מציעה לפצל לקובץ לכל רגע.'],
+  ['src/fx/Effects.ts',162,'core','אבני הבניין שכל רגע משתמש בהן: רעידה, הבזק, החשכה, גל הדף, פרץ ניצוצות.','כל רגע זכייה מורכב מהן, כמו ספריית אפקטים.'],
+  ['src/fx/smallWin.ts',202,'core','זכייה קטנה: קווים, מסגרות זוהרות, ניצוץ, פעימה וסכום שעולה.','קובץ לכל רגע: קל למצוא, לשנות ולהוסיף.'],
+  ['src/fx/bigWin.ts',214,'core','זכייה גדולה וענקית: החשכה, קרני אור, נחיתת כותרת, מזרקת מטבעות, מונה ועליית דרגה.','הרגע הכי מרשים בתיק, בקובץ משלו.'],
+  ['src/fx/anticipation.ts',28,'core','מתח לפני הגליל האחרון: הגלילים האחרים מוחשכים וניצוצות עולים.','רגע קטן, קובץ קטן.'],
+  ['src/fx/Title.ts',60,'core','כותרת זכייה מעוצבת: מסגרת כהה, מילוי בהדרגה וברק שעובר עליה.','משותפת לזכייה גדולה וענקית.'],
+  ['src/fx/util.ts',13,'core','עוזר שעוצר את כל האנימציות של אובייקט לפני שהוא נמחק.','מונע שגיאה של אנימציה שנוגעת במשהו שכבר לא קיים.'],
   ['src/fx/Particles.ts',136,'core','מערכת חלקיקים עם מאגר מוכן מראש: מטבעות, ניצוצות, קונפטי.','מאגר מוכן מראש חוסך זיכרון ונשאר חלק גם בטלפון.'],
   ['src/fx/presets.ts',57,'core','שלוש רמות מוכנות של כל אפקט: עדין, רגיל, מטורף.','ככה מערכת בינה מלאכותית יכולה לבחור הגדרה מוכנה בלי לגעת בקוד.']]},
  {dir:'src/audio/', icon:'🔊', desc:'כל הצלילים נוצרים בזמן אמת, אין קבצי שמע.', files:[
-  ['src/audio/Sfx.ts',681,'core','סינתיסייזר בדפדפן: כלים לכל נושא, הדהוד, מוזיקה לזכייה גדולה, צלילי לחיצה וגלילים.','אפס קבצי שמע, וכל נושא נשמע אחרת.','מציעה לפצל: מנוע בנפרד וקובץ לכל ערכת כלים. ויש בו פונקציה אחת שלא בשימוש.']]},
+  ['src/audio/Sfx.ts',589,'core','מנוע הסאונד: קולות, הדהוד, מוזיקה לזכייה גדולה, וכל צלילי המשחק.','אפס קבצי שמע, וכל נושא נשמע אחרת.'],
+  ['src/audio/theory.ts',30,'core','תורת המוזיקה: סולמות, מה מגדיר צליל של נושא, וחישוב תווים.','ההגדרות המוזיקליות בנפרד מהמנוע.'],
+  ['src/audio/kits/egypt.ts',31,'core','ערכת מצרים: עוד, חליל ניי, דרבוקה ומצלתיים.','נושא חדש מקבל קובץ ערכה משלו.'],
+  ['src/audio/kits/space.ts',25,'core','ערכת חלל: לייזרים, סינתיסייזר, בס עמוק וצפצופים.','כנ״ל.'],
+  ['src/audio/kits/candy.ts',18,'core','ערכת ממתקים: מרימבה, פיצוצי בועות ומשרוקית החלקה.','כנ״ל.']]},
  {dir:'src/ui/', icon:'🎛️', desc:'פאנל המחוונים לשינוי אפקטים בזמן אמת.', files:[
   ['src/ui/gui.ts',108,'core','בונה את פאנל המחוונים: עוצמה, מהירות, כמות חלקיקים, נושא, צליל.','מראה שאפשר לכוונן הכל בלי לגעת בקוד.'],
   ['src/ui/hints.ts',107,'core','אייקונים קטנים והסבר בעברית ליד כל מחוון.','ביקשת שיהיה ברור מה כל מחוון עושה.'],
   ['src/ui/gui.css',201,'core','העיצוב הכהה של הפאנל.','שהפאנל ייראה חלק מהמשחק.'],
   ['src/ui/fonts.ts',20,'core','טוען את הגופנים לפני שמציירים טקסט.','אחרת הכותרות מופיעות בגופן הלא נכון לרגע.']]},
  {dir:'tests/', icon:'🧪', desc:'בדיקות אוטומטיות.', files:[
-  ['tests/math.test.ts',69,'dev','בודק שהחישוב של קווי הזכייה והתשלום נכון.','מוכיח שיש בדיקות, ושומר שתיקון לא ישבור את החישוב.']]},
+  ['tests/math.test.ts',69,'dev','בודק שהחישוב של קווי הזכייה והתשלום נכון.','מוכיח שיש בדיקות, ושומר שתיקון לא ישבור את החישוב.'],
+  ['tests/fit.test.ts',29,'dev','בודק שהמשחק נכנס כולו למסך בגדלים שונים.','הבאג של המשחק שנחתך לא יחזור בשקט.']]},
  {dir:'dev/', icon:'🛠️', desc:'עמודי עבודה שלי. לא נכנסים למשחק שמעלים.', files:[
   ['dev/sheet.html + sheet.ts',27,'dev','עמוד שמציג את כל הסמלים של כל הנושאים בבת אחת.','לבדוק בעין שכל הסמלים באותו סגנון.'],
   ['dev/sound.html',40,'dev','מקליט רגע זכייה שלם לקובץ שמע, בלי לנגן.','ככה יצרתי את קבצי השמע לדוגמה, כי אני לא שומעת.']]},
  {dir:'docs/', icon:'📚', desc:'תיעוד, למידה ויומן תהליך.', files:[
-  ['docs/explainer.html',962,'doc','דף ההסבר הכהה עם השיעורים החיים ומעבדת הצליל.','המקום ללמוד ממנו את הכלים.'],
+  ['docs/explainer.html',1000,'doc','דף ההסבר הכהה עם השיעורים החיים, מעבדת הצליל, ומתכונים להוספת נושא או אפקט.','המקום ללמוד ממנו את הכלים.'],
   ['docs/FILES.html',0,'doc','הדף הזה.','מפה של כל הקבצים.'],
   ['docs/PROCESS.md',160,'doc','יומן התהליך: כל שינוי, ואיפה ההערות שלך הובילו אותו.','מראה איך העבודה התקדמה.'],
   ['docs/process/',15,'doc','תמונות לפני ואחרי לכל שינוי ביומן.','הכלל הקבוע שביקשת.'],
   ['docs/spec.md',217,'doc','האפיון המקורי: השראה, אפקטים, נושאים ותבנית הנחיה לבינה מלאכותית.','מראה שהתחלנו מתכנון.'],
-  ['docs/guide.md',170,'cut','המדריך הישן בטקסט: מחוונים, הוספת נושא.','נכתב לפני דף ההסבר.','רובו כבר בדף ההסבר. מציעה למזג ולמחוק.'],
   ['docs/README.md',12,'doc','מפתח קצר לתיקיית התיעוד.','שיהיה ברור מה יש כאן.'],
   ['docs/lib/',2,'doc','שתי ספריות הציור והתנועה בגרסה קבועה.','דף ההסבר טוען אותן כדי להריץ את השיעורים החיים.'],
   ['docs/sound-previews/',3,'doc','שלושה קבצי שמע של זכייה ענקית, אחד לכל נושא.','אפשר לשמוע בלי להריץ את המשחק.'],
-  ['docs/screenshots/',19,'cut','צילומי מסך מהבנייה הראשונה.','היו שימושיים בהתחלה.','חופף לתמונות לפני ואחרי ואף מסמך לא מפנה לכאן. מציעה למחוק.'],
+  ['docs/images/',3,'doc','שלוש תמונות של רגעי זכייה, אחת לכל נושא.','מוצגות בדף הכניסה של הקוד.'],
   ['docs/moodboard/',0,'doc','תמונות השראה ממשחקים של אולפנים אחרים.','רק לעיון שלך. לא בגיט ולא יפורסם לעולם.']]}
 ];
 const LBL={core:['t-core','ליבה'],cfg:['t-cfg','הגדרה'],dev:['t-dev','כלי פיתוח'],doc:['t-doc','תיעוד'],cut:['t-cut','הצעה לניקוי']};
@@ -247,7 +272,7 @@ document.getElementById('folders').innerHTML=F.map(f=>`<div class="folder"><div 
   <div class="row"><span>מה הוא עושה</span>${what}</div><div class="row"><span>למה הוא קיים</span>${why}</div>
   ${note?`<div class="note">✂ ${note}</div>`:''}
   ${unit?`<div class="size">${isDir?'':`<i style="width:${Math.max(4,l/max*160)}px"></i>`}<span>${unit}</span></div>`:''}</div>`}).join('')}</div></div>`).join('');
-const groups=[['src/audio',681],['src/view',1955],['src/fx',830],['src/ui',436],['src/game',199],['src/config',153],['src/main.ts',228],['docs (text)',1521]];
+const groups=[['src/view',1955],['src/fx',872],['src/audio',693],['src/ui',436],['src/main.ts',206],['src/game',199],['src/config',153],['src/layout',56]];
 const gm=Math.max(...groups.map(g=>g[1]));
 document.getElementById('bars').innerHTML=groups.map(([n,v])=>`<div class="bar"><span class="en">${n}</span><i style="width:${v/gm*100}%"></i><b>${v}</b></div>`).join('');
 </script>
