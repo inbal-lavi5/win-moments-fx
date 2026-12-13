@@ -313,3 +313,4 @@
 ![אחרי](process/step14_readme_after.png)
 
 שמירה בגיט:
+`76e75cb`
