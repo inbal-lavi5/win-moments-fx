@@ -335,3 +335,4 @@
 ![אחרי](process/step15_filesmap_after.png)
 
 שמירה בגיט:
+`013a282`
