@@ -338,4 +338,4 @@
 ![אחרי](process/step15_filesmap_after.png)
 
 שמירה בגיט:
-`1f0a9f5`
+`7970b67`
