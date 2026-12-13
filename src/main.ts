@@ -1,9 +1,9 @@
 import gsap from 'gsap';
 import { Application, Container } from 'pixi.js';
 import { THEMES, type Theme } from './config/themes';
-import { DESIGN_H, DESIGN_W, Effects } from './fx/Effects';
-import { Particles } from './fx/Particles';
-import { DEFAULT_SOUND, sfx } from './audio/Sfx';
+import { DESIGN_H, DESIGN_W, Effects } from './fx/effects';
+import { Particles } from './fx/particles';
+import { DEFAULT_SOUND, sfx } from './audio/sfx';
 import { measure, visibleHeight, watchScreen } from './layout/fit';
 import { fxForTheme, type FxParams } from './fx/presets';
 import {
@@ -11,10 +11,10 @@ import {
 } from './game/math';
 import { loadFonts } from './ui/fonts';
 import { buildGui, GUI_WIDTH } from './ui/gui';
-import { Background } from './view/Background';
-import { BAR_PORTRAIT, Hud } from './view/Hud';
-import { Logo } from './view/Logo';
-import { FRAME, Reels } from './view/Reels';
+import { Background } from './view/background';
+import { BAR_PORTRAIT, Hud } from './view/hud';
+import { Logo } from './view/logo';
+import { FRAME, Reels } from './view/reels';
 import { buildParticleTextures, buildSymbolTextures } from './view/textures';
 
 /** Portrait layouts use a narrower design width; the height follows the screen. */

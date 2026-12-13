@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { REELS, ROWS } from '../game/math';
-import { CELL } from '../view/Reels';
-import type { Effects } from './Effects';
+import { CELL } from '../view/reels';
+import type { Effects } from './effects';
 
 /** Anticipation on: push the stopped reels back and stream sparkles up the last one. */
 export function anticipation(e: Effects, on: boolean) {

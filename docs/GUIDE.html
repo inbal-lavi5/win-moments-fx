@@ -7,35 +7,15 @@
 <meta name="claude:search" content="A dark visual explainer and learning guide, in Hebrew, of how a browser slot-machine effects demo is built, with real code lessons and a playable sound lab. Diagrams show the screen layers and which library draws each, the tech stack as cards, how a vector symbol is painted layer by layer, how sounds are synthesised from oscillators, filters and reverb, and a timeline of a mega win moment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{color-scheme:dark;--bg:#120f27;--band:#1a1638;--card:#221d48;--line:#3a3274;--ink:#ece8ff;--mute:#a9a1d6;--gold:#ffc94a;--pink:#ff5fa8;--teal:#5fe0c8;--violet:#9b7bff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Rubik,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,52px);color:#fff}
-h2{font-size:clamp(26px,3.4vw,36px);color:#fff;margin-bottom:8px}
-h3{font-size:19px;color:#fff}
-p{margin:0 0 10px;max-width:68ch}
-code,.en{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:14px}
 .en{font-family:Fredoka,sans-serif;font-size:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-section{padding:56px 0;border-top:1px solid #2a2456}
-section:nth-of-type(even){background:var(--band)}
-.lead{color:var(--mute);font-size:17px;margin-bottom:26px}
-nav{position:sticky;top:0;z-index:5;background:rgba(18,15,39,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2a2456}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
-nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:9px;font-size:14px}
-nav a:hover,nav a:focus-visible{color:#fff;background:var(--card);outline:none}
-@media(max-width:900px){nav{position:static}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding:48px 0 40px}
 .hero p{color:var(--mute);font-size:18px;margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;direction:ltr}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-svg{max-width:100%;height:auto;display:block;direction:ltr}
-figure{margin:0}.wide{overflow-x:auto}.wide svg{min-width:680px}
-figcaption{color:var(--mute);font-size:14px;margin-top:10px}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -71,7 +51,6 @@ figcaption{color:var(--mute);font-size:14px;margin-top:10px}
 .tag{display:inline-block;font:600 11px Fredoka,sans-serif;padding:0 7px;border-radius:6px;margin-left:6px;color:#120f27;vertical-align:1px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.note{border-inline-start:4px solid var(--gold);background:var(--card);border-radius:10px;padding:12px 16px;margin-top:18px;max-width:80ch}
 .lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}
 .lhead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .lhead h3{font-size:22px}
@@ -115,15 +94,17 @@ button.play.on{transform:scale(.95);filter:brightness(1.2)}
 pre.code span.hl{background:rgba(255,201,74,.16);box-shadow:inset -4px 0 0 var(--gold)}
 #gemcode{max-height:460px;overflow:auto}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 4px}
-nav a.go{color:#2a1400;background:var(--gold);font-weight:700}
-footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:no-preference){.spinray{animation:r 14s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes r{to{transform:rotate(360deg)}}}
 </style>
 </head>
 <body>
-<header class="wrap hero">
+<nav aria-label="ניווט"><div class="wrap">
+  <a class="page" aria-current="page" href="GUIDE.html">מדריך</a><a class="page" href="FILES.html">מפת קבצים</a><span class="sep"></span><a href="#start" class="go">התחילי כאן: שיעורים חיים</a><a href="#learn">עוד שיעורי קוד</a><a href="#lab">מעבדת סאונד</a><a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#extend">איך מוסיפים</a><a href="#files">מפת התיקייה</a>
+</div></nav>
+<header class="wrap hero pagehead">
   <div>
-    <h1>איך בנוי הפרויקט</h1>
+    <h1>מדריך: איך בנוי הפרויקט</h1>
+    <div class="project">Win Moments FX</div>
     <p>מכונת מזל קטנה בדפדפן שכל המטרה שלה היא רגעי זכייה מרשימים. העמוד הזה מראה בתמונות מה כל כלי עושה, איך צוירו הסמלים, איך נוצר הסאונד, ואיפה כל דבר יושב בתיקייה.</p>
     <p style="margin-top:16px"><a href="#start" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--gold);color:#2a1400;font:700 17px Fredoka,Rubik,sans-serif;text-decoration:none">התחילי ללמוד: שיעורים חיים עם קוד ↓</a></p>
     <div class="chips"><span class="chip">TypeScript</span><span class="chip">PixiJS</span><span class="chip">GSAP</span><span class="chip">Web Audio</span><span class="chip">lil-gui</span><span class="chip">Vite</span><span class="chip">Vitest</span></div>
@@ -182,9 +163,6 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   </figure>
 </header>
 
-<nav aria-label="ניווט"><div class="wrap">
-  <a href="#start" class="go">התחילי כאן: שיעורים חיים</a><a href="#learn">עוד שיעורי קוד</a><a href="#lab">מעבדת סאונד</a><a href="#stack">הכלים</a><a href="#flow">מקוד למסך</a><a href="#symbols">איך צוירו הסמלים</a><a href="#sound">איך נוצר הסאונד</a><a href="#moment">רגע של מגה</a><a href="#extend">איך מוסיפים</a><a href="#files">מפת התיקייה</a>
-</div></nav>
 
 <section id="start" class="startband"><div class="wrap">
   <h2>התחילי כאן: שיעורים חיים</h2>
@@ -236,7 +214,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
         <div class="explain"><p>לחצי כמה פעמים ברצף. המונה "נוצרו" עולה רק בהתחלה, ואחר כך כמעט רק "שומשו שוב" עולה. כל חלקיק שנגמר חוזר למאגר ומשמש את הפרץ הבא, ולכן הדפדפן לא צריך לעצור כדי לנקות זיכרון, וזה מה שמונע גמגום באמצע זכייה.</p></div>
       </div>
       <div>
-        <div class="fname">src/fx/Particles.ts</div>
+        <div class="fname">src/fx/particles.ts</div>
         <pre class="code" id="partcode"></pre>
       </div>
     </div>
@@ -267,7 +245,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
     </div>
   </div>
   <p style="margin-bottom:14px">לחצי על כל כפתור כדי לשמוע. הקוד שמוצג ליד כל כפתור הוא בדיוק הקוד שרץ כשלוחצים, והוא בנוי מאותם צעדים כמו בקובץ הסאונד של המשחק:</p>
-  <code>src/audio/Sfx.ts</code>
+  <code>src/audio/sfx.ts</code>
   <div id="labcards" style="margin-top:18px"></div>
   <div class="note"><p><b>איך זה מתחבר למשחק:</b> בקובץ הסאונד יש פונקציה כללית אחת שבונה "קול" (מחולל, מסנן, מעטפת, הד), ועליה בנויים כלי הנגינה. כל נושא בוחר ערכה: מצרים מנגנת עוד, חליל ודרבוקה; חלל מנגן לייזרים וסינתיסייזרים; ממתקים מנגנים מרימבה ופיצוצי בועות. הבחירה כתובה בהגדרות הנושא, בשדה שנקרא:</p><code>sound.kit</code></div>
 </div></section>
@@ -378,7 +356,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   <div class="rec" id="recipes"></div>
   <div class="two" style="margin-top:28px">
     <div class="card"><h3>לכל נושא צבע מוזיקלי משלו</h3><div id="modes"></div></div>
-    <div class="note" style="margin-top:0"><p><b>איפה זה בקוד:</b> המנוע והצלילים המשותפים בקובץ אחד, הכלים של כל נושא בקובץ משלו, וההגדרות של כל נושא (צליל בסיס, סולם, מהלך אקורדים) בקובץ הנושאים.</p><code>src/audio/Sfx.ts</code><br><code>src/audio/kits/egypt.ts, space.ts, candy.ts</code><br><code>src/config/themes.ts → sound</code><p style="margin-top:10px">יש גם עמוד פיתוח שמקליט את הסאונד לקובץ, כדי לבדוק בלי ללחוץ במשחק:</p><code>dev/sound.html</code></div>
+    <div class="note" style="margin-top:0"><p><b>איפה זה בקוד:</b> המנוע והצלילים המשותפים בקובץ אחד, הכלים של כל נושא בקובץ משלו, וההגדרות של כל נושא (צליל בסיס, סולם, מהלך אקורדים) בקובץ הנושאים.</p><code>src/audio/sfx.ts</code><br><code>src/audio/kits/egypt.ts, space.ts, candy.ts</code><br><code>src/config/themes.ts → sound</code><p style="margin-top:10px">יש גם עמוד פיתוח שמקליט את הסאונד לקובץ, כדי לבדוק בלי ללחוץ במשחק:</p><code>tools/sound.html</code></div>
   </div>
 </div></section>
 
@@ -407,7 +385,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
         <li>רקע משלו מציירים בקובץ הרקע. בלי זה הוא מקבל רקע כללי מהפלטה.</li>
         <li>ערכת כלים משלו: קובץ חדש בתיקיית הערכות, בהעתקה של ערכה קיימת.</li>
       </ol>
-      <p style="margin-top:10px"><code>src/config/themes.ts</code><br><code>src/view/Background.ts</code><br><code>src/audio/kits/</code></p></div>
+      <p style="margin-top:10px"><code>src/config/themes.ts</code><br><code>src/view/background.ts</code><br><code>src/audio/kits/</code></p></div>
     <div class="card" style="border-top:4px solid var(--pink)"><h3>אפקט חדש</h3>
       <ol style="margin:8px 0 0;padding-inline-start:20px">
         <li>קובץ חדש בתיקיית האפקטים, בהעתקה של רגע דומה. כל רגע מקבל את אבני הבניין: רעידה, הבזק, החשכה, גל הדף.</li>
@@ -418,7 +396,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
       <p style="margin-top:10px"><code>src/fx/myEffect.ts</code><br><code>src/fx/presets.ts</code><br><code>src/ui/gui.ts</code><br><code>src/main.ts</code></p></div>
     <div class="card" style="border-top:4px solid var(--teal)"><h3>חלקיק או צליל חדש</h3>
       <p>צורת חלקיק חדשה מציירים בקובץ המרקמים ומוסיפים את שמה לרשימת החלקיקים של הנושא. צליל חדש הוא פונקציה במנוע הסאונד או בערכה של הנושא.</p>
-      <p><code>src/view/textures.ts</code><br><code>src/audio/Sfx.ts</code></p></div>
+      <p><code>src/view/textures.ts</code><br><code>src/audio/sfx.ts</code></p></div>
   </div>
 </div></section>
 
@@ -429,18 +407,18 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
   <div class="note"><p><b>הכלל הכי חשוב:</b> כמעט כל מספר שרואים בחלונית יושב בקובץ ההגדרות של האפקטים, וכל עולם (צבעים, סמלים, חלקיקים, סאונד) יושב בקובץ הנושאים. אפשר לשנות מראה ותחושה בלי לגעת בשום קוד אחר.</p></div>
 </div></section>
 
-<footer class="wrap">נבנה עם בינה מלאכותית כעוזרת קוד. דצמבר 2026.</footer>
+<footer><div class="wrap">Win Moments FX · עודכן 13.12.2026 · שמירה בגיט: ראי יומן התהליך, שלב 12</div></footer>
 
-<script src="lib/pixi.min.js"></script>
-<script src="lib/gsap.min.js"></script>
+<script src="media/lib/pixi.min.js"></script>
+<script src="media/lib/gsap.min.js"></script>
 <script>
 {
 const C={gold:'#ffc94a',pink:'#ff5fa8',teal:'#5fe0c8',violet:'#9b7bff',mute:'#a9a1d6'};
 const tools=[
  {n:'TypeScript',ab:'TS',c:C.violet,what:'שפת התכנות. כמו שפת הרשת הרגילה, רק שהיא בודקת טעויות עוד לפני שמריצים.',use:'כל הקוד של הפרויקט כתוב בה.',why:'תופסת באגים מוקדם.',where:'src/**/*.ts'},
  {n:'PixiJS',ab:'Px',c:C.pink,what:'מנוע ציור דו־ממדי מהיר שמשתמש בכרטיס המסך.',use:'מצייר את הגלגלים, הסמלים, הרקע, החלקיקים והכותרות.',why:'הספרייה הנפוצה למשחקי סלוטים בדפדפן.',where:'src/view/  src/fx/'},
- {n:'GSAP',ab:'GS',c:C.gold,what:'ספריית אנימציה: אומרים לה מאיפה לאן ובכמה זמן, והיא מזיזה בצורה חלקה.',use:'כל תזמון והאטה: נחיתת הכותרת, הקפיצה, הרעידה, המונה.',why:'עקומות האטה מקצועיות כמו בתוכנות אנימציה, ובחינם לגמרי.',where:'src/fx/Effects.ts  src/view/Reels.ts'},
- {n:'Web Audio',ab:'WA',c:C.mute,what:'סינתסייזר שמובנה בכל דפדפן. לא צריך להתקין כלום.',use:'כל הסאונד והמוזיקה נוצרים ממנו בזמן אמת.',why:'אין קבצים להוריד או רישיונות, וכל נושא נשמע אחרת מאותו קוד.',where:'src/audio/Sfx.ts'},
+ {n:'GSAP',ab:'GS',c:C.gold,what:'ספריית אנימציה: אומרים לה מאיפה לאן ובכמה זמן, והיא מזיזה בצורה חלקה.',use:'כל תזמון והאטה: נחיתת הכותרת, הקפיצה, הרעידה, המונה.',why:'עקומות האטה מקצועיות כמו בתוכנות אנימציה, ובחינם לגמרי.',where:'src/fx/effects.ts  src/view/reels.ts'},
+ {n:'Web Audio',ab:'WA',c:C.mute,what:'סינתסייזר שמובנה בכל דפדפן. לא צריך להתקין כלום.',use:'כל הסאונד והמוזיקה נוצרים ממנו בזמן אמת.',why:'אין קבצים להוריד או רישיונות, וכל נושא נשמע אחרת מאותו קוד.',where:'src/audio/sfx.ts'},
  {n:'lil-gui',ab:'gui',c:C.violet,what:'ספרייה קטנה שבונה חלונית מחוונים מתוך רשימת מספרים.',use:'החלונית בצד: נושאים, כפתורי ניסוי וכל המחוונים.',why:'מראה שהאפקטים בנויים כהגדרות שאפשר לכוונן.',where:'src/ui/gui.ts  src/ui/hints.ts'},
  {n:'Vite',ab:'V',c:C.gold,what:'כלי שמריץ את הפרויקט בזמן פיתוח ואורז אותו לחבילה אחת לפרסום.',use:'מצב פיתוח מהיר, ובניית תיקיית החבילה שעולה לאתר.',why:'מהיר, בחינם, ומייצר אתר סטטי שאפשר להעלות לכל מקום.',where:'vite.config.ts  dist/'},
  {n:'Vitest',ab:'Vt',c:C.teal,what:'כלי בדיקות: קוד קטן שבודק שקוד אחר עובד נכון.',use:'בודק את חשבון הזכיות: קווים, תשלומים, ג׳וקר, דרגות זכייה.',why:'כדי שתיקון אפקט לא ישבור בטעות את הלוגיקה.',where:'tests/math.test.ts'},
@@ -502,7 +480,7 @@ document.getElementById('marks').innerHTML=marks.map(([t,s])=>`<span class="mark
 // ---------- lessons ----------
 const lessons=[
  {tool:'TypeScript',c:C.violet,title:'הגדרת נושא: חוזה שהמחשב בודק',
-  file:'src/audio/Sfx.ts + src/config/themes.ts',
+  file:'src/audio/sfx.ts + src/config/themes.ts',
   code:`export interface ThemeSound {
   root: number;            // root note in Hz
   wave: OscillatorType;    // 'sine' | 'triangle' | ...
@@ -550,7 +528,7 @@ land.fromTo(t.view.scale, { x: 2.6, y: 2.6 },
   eff:'ספרייה אחת מנהלת את כל האנימציות בלולאה אחת לכל פריים. בגלל זה מחוון ההילוך האיטי משנה שורה אחת והכול מאט יחד, כולל החלקיקים.',
   try:'בחלונית, בתיקייה הכללית, הורידי את מחוון המהירות ל־0.2 ולחצי על כפתור המגה. תראי כל שלב של הנחיתה בנפרד.'},
  {tool:'PixiJS',c:C.teal,title:'חלקיקים: מאגר במקום יצירה חדשה',
-  file:'src/fx/Particles.ts',
+  file:'src/fx/particles.ts',
   code:`const room = MAX_PARTICLES - this.live.length;   // cap: 300
 const n = Math.min(o.count, room);
 for (let i = 0; i < n; i++) {
@@ -574,7 +552,7 @@ export const DEFAULT_FX = { shakeIntensity: 10, shakeDuration: 0.5, ... };
 // gui.ts: one line = one slider bound to that number
 big.add(fx, 'shakeIntensity', 0, 30, 1).name('Shake strength');
 
-// Effects.ts reads the same object when the effect runs
+// effects.ts reads the same object when the effect runs
 shake(intensity = this.fx.shakeIntensity) { ... }`,
   lines:[['2','כל המספרים שאפשר לכוונן יושבים באובייקט אחד. זו "ספריית ההגדרות" של האפקטים.'],['5','מחוון מקבל אובייקט, שם שדה, מינימום, מקסימום וצעד. מזיזים אותו, והוא משנה את המספר באובייקט עצמו.'],['8','האפקט קורא את המספר ברגע שהוא רץ, ולכן השינוי מורגש מיד בלי שום חיבור נוסף.']],
   why:'המטרה: ספריית אפקטים עם הגדרות מוכנות שמערכת בינה מלאכותית יכולה להשתמש בהן. אובייקט אחד של מספרים הוא בדיוק הממשק הזה: אדם מזיז מחוון, ומכונה יכולה לכתוב את אותם מספרים.',
@@ -746,7 +724,7 @@ document.getElementById('labcards').addEventListener('click', (e) => {
   catch (err) { b.textContent = 'אין שמע בדפדפן הזה'; }
 });
 
-// ================= live lessons (real PixiJS + GSAP, loaded from lib/) =================
+// ================= live lessons (real PixiJS + GSAP, loaded from media/lib/) =================
 const codeHTML = (src, hi = []) => esc(src).split('\n').map((l, i) => `<span class="${hi.includes(i) ? 'hl' : ''}">${l || ' '}</span>`).join('');
 async function makeStage(el, w = 340, h = 300) {
   const app = new PIXI.Application();
@@ -973,18 +951,19 @@ const tree=[
  ['│  ├─ game/math.ts',tag('TS',C.violet)+'<i>  paylines, paytable, win tiers</i>'],
  ['│  ├─ config/themes.ts',tag('THEMES',C.gold)+'<i>  Egypt / Space / Candy: colours, symbols, sound</i>'],
  ['│  ├─ fx/presets.ts',tag('SLIDERS',C.gold)+'<i>  every tunable number</i>'],
- ['│  ├─ fx/Effects.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  building blocks: shake, flash, dim, shockwave</i>'],
+ ['│  ├─ fx/effects.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  building blocks: shake, flash, dim, shockwave</i>'],
  ['│  ├─ fx/smallWin.ts, bigWin.ts, anticipation.ts',tag('GSAP',C.gold)+'<i>  one file per win moment</i>'],
- ['│  ├─ fx/Title.ts, Particles.ts',tag('Pixi',C.pink)+'<i>  win titles, pooled coins and sparks</i>'],
+ ['│  ├─ fx/title.ts, particles.ts',tag('Pixi',C.pink)+'<i>  win titles, pooled coins and sparks</i>'],
  ['│  ├─ view/symbols.ts',tag('Pixi',C.pink)+'<i>  vector icons drawn in code</i>'],
- ['│  ├─ view/Reels.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  spin, stop bounce, blur</i>'],
- ['│  ├─ view/Background.ts, Hud.ts, Logo.ts',tag('Pixi',C.pink)],
- ['│  ├─ audio/Sfx.ts, theory.ts',tag('Web Audio',C.mute)+'<i>  sound engine, scales, music</i>'],
+ ['│  ├─ view/reels.ts',tag('GSAP',C.gold)+tag('Pixi',C.pink)+'<i>  spin, stop bounce, blur</i>'],
+ ['│  ├─ view/background.ts, hud.ts, logo.ts',tag('Pixi',C.pink)],
+ ['│  ├─ audio/sfx.ts, theory.ts',tag('Web Audio',C.mute)+'<i>  sound engine, scales, music</i>'],
  ['│  ├─ audio/kits/egypt.ts, space.ts, candy.ts',tag('Web Audio',C.mute)+'<i>  one instrument kit per theme</i>'],
  ['│  └─ ui/gui.ts, hints.ts, gui.css',tag('lil-gui',C.violet)+'<i>  the panel, icons, hints</i>'],
  ['├─ tests/',tag('Vitest',C.teal)+'<i>  win maths + screen fitting</i>'],
- ['├─ dev/sheet.html, sound.html','<i>  symbol sheet + sound recorder</i>'],
- ['└─ docs/','<i>  spec, this page, file map, process log</i>'],
+ ['├─ tools/sheet.html, sound.html','<i>  symbol sheet + sound recorder</i>'],
+ ['├─ docs/','<i>  PROCESS.md, GUIDE.html, FILES.html, RESEARCH.md, theme.css</i>'],
+ ['└─ itch/','<i>  page texts, cover, screenshots</i>'],
 ];
 document.getElementById('tree').innerHTML=tree.map(([a,b])=>`<b>${esc(a)}</b> ${b}`).join('\n');
 }

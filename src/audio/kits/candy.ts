@@ -1,5 +1,5 @@
 /** Candy kit: marimba, bubble pops and a slide whistle. Each instrument is a few voices from the engine. */
-import type { SfxEngine } from '../Sfx';
+import type { SfxEngine } from '../sfx';
 
 /** Marimba (Candy): wooden bar, a fundamental plus a fast 4x overtone. */
 export function marimba(e: SfxEngine, freq: number, at = 0, gain = 0.12, bus?: AudioNode) {

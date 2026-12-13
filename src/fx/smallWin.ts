@@ -1,10 +1,10 @@
 import gsap from 'gsap';
 import { Container, Graphics, Sprite } from 'pixi.js';
-import { sfx } from '../audio/Sfx';
+import { sfx } from '../audio/sfx';
 import type { SpinResult } from '../game/math';
-import { CELL } from '../view/Reels';
+import { CELL } from '../view/reels';
 import { glowFrame, lighten, shade, vertical } from '../view/paint';
-import type { Effects } from './Effects';
+import type { Effects } from './effects';
 
 /** Small win: winning lines, glowing frames, sparks, pulse and a floating amount. */
 export async function smallWin(e: Effects, result: SpinResult, showAmount = true): Promise<void> {

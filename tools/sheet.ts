@@ -1,4 +1,4 @@
-// Dev-only page (npm run dev, then /dev/sheet.html): every procedural symbol of every theme.
+// Dev-only page (npm run dev, then /tools/sheet.html): every procedural symbol of every theme.
 import { Application, Graphics, Sprite } from 'pixi.js';
 import { THEMES } from '../src/config/themes';
 import { loadFonts } from '../src/ui/fonts';

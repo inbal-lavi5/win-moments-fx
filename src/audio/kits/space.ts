@@ -1,5 +1,5 @@
 /** Space kit: lasers, detuned synth lead, sub kick and digital blips. Each instrument is a few voices from the engine. */
-import type { SfxEngine } from '../Sfx';
+import type { SfxEngine } from '../sfx';
 
 /** Laser (Space): square wave diving in pitch. */
 export function laser(e: SfxEngine, at = 0, gain = 0.06, from = 2400, to = 180, dur = 0.22, bus?: AudioNode) {

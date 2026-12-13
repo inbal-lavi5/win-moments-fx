@@ -1,5 +1,5 @@
 /** Egypt kit: oud, ney flute, darbuka drum and finger cymbals. Each instrument is a few voices from the engine. */
-import type { SfxEngine } from '../Sfx';
+import type { SfxEngine } from '../sfx';
 
 /** Oud (Egypt): bright saw whose filter snaps shut, with a tiny pitch bend into the note. */
 export function oud(e: SfxEngine, freq: number, at = 0, gain = 0.1, bus?: AudioNode) {

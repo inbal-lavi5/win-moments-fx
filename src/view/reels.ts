@@ -1,4 +1,4 @@
-import { sfx } from '../audio/Sfx';
+import { sfx } from '../audio/sfx';
 import gsap from 'gsap';
 import { BlurFilter, Container, Graphics, Sprite, type Ticker } from 'pixi.js';
 import type { Theme } from '../config/themes';

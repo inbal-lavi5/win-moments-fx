@@ -1,4 +1,4 @@
-import { MODES, type ThemeSound } from '../audio/Sfx';
+import { MODES, type ThemeSound } from '../audio/sfx';
 import type { SymbolId } from '../game/math';
 
 /** Fallback shapes, also the cut of low gems / jellies. */
@@ -27,7 +27,7 @@ export interface SymbolArt {
 export interface Theme {
   id: string;
   name: string;
-  /** Background scene painter, see view/Background.ts */
+  /** Background scene painter, see view/background.ts */
   scene: 'desert' | 'space' | 'candy';
   palette: {
     background: number;

@@ -1,10 +1,10 @@
 import gsap from 'gsap';
 import { Container, Graphics, Sprite } from 'pixi.js';
-import { sfx } from '../audio/Sfx';
+import { sfx } from '../audio/sfx';
 import type { SpinResult, WinTier } from '../game/math';
 import { lighten, rayWedge, vertical } from '../view/paint';
-import type { Effects } from './Effects';
-import { Title } from './Title';
+import type { Effects } from './effects';
+import { Title } from './title';
 import { destroyDeep } from './util';
 
 /** Big and mega win: dim, rays, title slam, coin fountain, count-up, and the upgrade from big to mega. */

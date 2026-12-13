@@ -1,7 +1,7 @@
 import gsap from 'gsap';
-import { sfx } from '../audio/Sfx';
+import { sfx } from '../audio/sfx';
 import GUI from 'lil-gui';
-import type { Effects } from '../fx/Effects';
+import type { Effects } from '../fx/effects';
 import type { FxParams } from '../fx/presets';
 import type { DemoOutcome } from '../game/math';
 import './gui.css';
@@ -56,7 +56,7 @@ export function buildGui(o: GuiOptions) {
     sfx.coin();
   });
 
-  const reels = gui.addFolder('Reels');
+  const reels = gui.addFolder('reels');
   reels.add(fx, 'spinDuration', 0.2, 3, 0.05).name('Spin time (s)');
   reels.add(fx, 'reelStagger', 0, 0.6, 0.01).name('Reel delay (s)');
   reels.add(fx, 'stopOvershoot', 0, 4, 0.1).name('Stop bounce');
@@ -83,7 +83,7 @@ export function buildGui(o: GuiOptions) {
   big.add(fx, 'shakeIntensity', 0, 30, 1).name('Shake strength');
   big.add(fx, 'shakeDuration', 0.1, 2, 0.05).name('Shake time (s)');
   big.add(fx, 'shockwave', 0, 2, 0.05).name('Shockwave size');
-  big.add(fx, 'particleCount', 0, 300, 10).name('Particles');
+  big.add(fx, 'particleCount', 0, 300, 10).name('particles');
   big.add(fx, 'particleSpeed', 200, 1600, 20).name('Particle speed');
   big.add(fx, 'particleGravity', 0, 3000, 50).name('Gravity');
   big.add(fx, 'bigWinDuration', 1, 8, 0.5).name('Big win time (s)');
@@ -91,7 +91,7 @@ export function buildGui(o: GuiOptions) {
   big.add(fx, 'rayCount', 4, 32, 1).name('Light rays');
   big.add(fx, 'raySpeed', 0.05, 1, 0.05).name('Ray speed');
   big.add(fx, 'rayGlow', 0, 1, 0.05).name('Ray glow');
-  big.add(fx, 'titleShine', 0, 2, 0.1).name('Title shine');
+  big.add(fx, 'titleShine', 0, 2, 0.1).name('title shine');
 
   attachHints(gui.domElement, gui.controllersRecursive());
 

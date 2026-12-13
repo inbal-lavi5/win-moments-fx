@@ -23,7 +23,7 @@ npm test         # slot math and screen-fit tests
 
 Space or the SPIN button spins. Tap during a big win to skip it.
 
-`npm run dev` also serves `/dev/sheet.html`: every procedural symbol of every
+`npm run dev` also serves `/tools/sheet.html`: every procedural symbol of every
 theme on one page, handy when tuning the icon painters.
 
 ## Stack
@@ -47,20 +47,27 @@ A visual map of every file, with what it does and why it exists, is in
 | `src/game/math.ts` | Paylines, paytable, win evaluation, win tiers, demo outcomes. No rendering. |
 | `src/config/themes.ts` | Palettes, fonts, frame and HUD materials, symbols, particle styles and sound per theme. Add `image` to a symbol to replace its procedural icon with real art. |
 | `src/fx/presets.ts` | Every effect number in one object. Themes override it. |
-| `src/fx/Effects.ts` | Shared building blocks: shake, flash, dim, shockwave, sparkle burst. |
+| `src/fx/effects.ts` | Shared building blocks: shake, flash, dim, shockwave, sparkle burst. |
 | `src/fx/smallWin.ts`, `bigWin.ts`, `anticipation.ts` | One file per win moment, each composed from the building blocks. |
-| `src/fx/Title.ts`, `src/fx/Particles.ts` | Styled win titles with shine; pooled particle system, capped at 300 for phones. |
-| `src/view/Reels.ts` | Reels: spin, motion blur, bounce stop, anticipation glow, themed frame and marquee lights. |
+| `src/fx/title.ts`, `src/fx/particles.ts` | Styled win titles with shine; pooled particle system, capped at 300 for phones. |
+| `src/view/reels.ts` | Reels: spin, motion blur, bounce stop, anticipation glow, themed frame and marquee lights. |
 | `src/view/symbols.ts` | Procedural icon painters (scarab, rocket, cupcake, cut gems, jellies...) with a shared material: shadow, outline, gradient body, gloss, rim light. |
 | `src/view/textures.ts` | Bakes symbols and particle textures once at load. |
-| `src/view/Background.ts` | Themed scenes with ambient motion: desert sunset, nebula, candy sky. |
-| `src/view/Hud.ts`, `src/view/Logo.ts` | Control bar (balance, win, bet, SPIN button) and logo. |
+| `src/view/background.ts` | Themed scenes with ambient motion: desert sunset, nebula, candy sky. |
+| `src/view/hud.ts`, `src/view/logo.ts` | Control bar (balance, win, bet, SPIN button) and logo. |
 | `src/view/paint.ts` | Colour helpers, gradients and soft procedural textures (glows, rays, rings). |
-| `src/audio/Sfx.ts` | Web Audio engine: voices, reverb, music bus, and every game sound. No audio files. |
+| `src/audio/sfx.ts` | Web Audio engine: voices, reverb, music bus, and every game sound. No audio files. |
 | `src/audio/theory.ts`, `src/audio/kits/` | Scales and note maths; one instrument kit per theme (oud and darbuka, lasers and synths, marimba and pops). |
 | `src/ui/` | The tuning panel, its skin, slider icons and hints, fonts. |
-| `dev/` | Dev-only pages: symbol sheet, offline sound recorder. Not shipped. |
-| `docs/` | Visual explainer with live lessons, file map, spec, process log with before/after images. |
+| `tests/` | Win maths and screen-fit tests. |
+| `tools/` | Dev-only pages: symbol sheet, offline sound recorder. Not shipped. |
+| `docs/PROCESS.md` | Process log (Hebrew), with before/after images in `docs/process/`. |
+| `docs/GUIDE.html` | Visual learning guide with live code lessons and a sound lab. |
+| `docs/FILES.html` | Visual map of every file. |
+| `docs/RESEARCH.md` | Visual research, inspiration and spec. |
+| `docs/theme.css` | Shared look for the two HTML pages. |
+| `docs/media/` | Sound previews and pinned libraries used by the guide. |
+| `itch/` | itch.io page texts, cover and screenshots. |
 
 ## Status
 
