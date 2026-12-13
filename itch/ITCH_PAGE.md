@@ -1,5 +1,9 @@
 # itch.io page: Win Moments FX
 
+העמוד באוויר:
+
+https://itsinb5.itch.io/win-moments-fx
+
 ## מה יש בתיקייה הזאת
 
 | קובץ | מה הוא |

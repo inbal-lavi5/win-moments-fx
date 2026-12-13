@@ -1,5 +1,7 @@
 # Win Moments FX
 
+**▶ Play it in your browser: [itsinb5.itch.io/win-moments-fx](https://itsinb5.itch.io/win-moments-fx)**
+
 A small slot machine built to show win moments: reel stops, anticipation,
 small wins, big and mega wins, in three themes. Every number that shapes an
 effect can be changed live from the side panel.
@@ -17,7 +19,7 @@ A slot-game effects showcase.
 ```bash
 npm install
 npm run dev      # local dev server
-npm run build    # static site in dist/, ready for itch.io or GitHub Pages
+npm run build    # static site in dist/, the same build that runs on itch.io
 npm test         # slot math and screen-fit tests
 ```
 
